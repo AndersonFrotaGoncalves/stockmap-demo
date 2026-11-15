@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -855,10 +855,10 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
 </head>
 <body>
 <div id="demo-banner" style="position:sticky;top:0;z-index:9999;background:#f5b400;color:#1a0f00;font:600 14px/1.4 system-ui,sans-serif;padding:8px 16px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center">
-  <span>🧪 Versão de demonstração — todos os dados são fictícios · PIN de edição: <b>9999</b></span>
-  <a href="exemplos/exemplo_relatorio_sap.xlsx" download style="color:#1a0f00">⬇ Exemplo relatório SAP</a>
-  <a href="exemplos/exemplo_reabastecimento.xlsx" download style="color:#1a0f00">⬇ Exemplo reabastecimento</a>
-  <a href="#" onclick="window.__resetDemo();return false" style="color:#1a0f00">↺ Repor dados</a>
+  <span>🧪 Demo version — all data is fictional · Edit PIN: <b>9999</b></span>
+  <a href="examples/sample_sap_report.xlsx" download style="color:#1a0f00">⬇ Sample SAP report</a>
+  <a href="examples/sample_restock.xlsx" download style="color:#1a0f00">⬇ Sample restock file</a>
+  <a href="#" onclick="window.__resetDemo();return false" style="color:#1a0f00">↺ Reset data</a>
 </div>
 
 <div class="shell">
@@ -868,13 +868,13 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
       <div class="brand-mark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjZTgyNjFiIi8+CjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjQxIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjwvZz4KPGcgZmlsbD0iI2U4MjYxYiI+PHJlY3QgeD0iMTMiIHk9IjI1IiB3aWR0aD0iMzgiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjEzIiB5PSIzNiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMiLz48L2c+CjxyZWN0IHg9IjI5IiB5PSIyOCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI2Y1YjQwMCIvPjwvc3ZnPg==" alt="StockMap" /></div>
       <div class="brand-text">
         <h1>StockMap</h1>
-        <p>Localização de peças &middot; racks &amp; níveis</p>
+        <p>Parts location &middot; racks &amp; levels</p>
       </div>
     </div>
     <nav class="tabs" id="tabs">
-      <button class="tab-btn active" data-view="mapa">Mapa &amp; Busca</button>
-      <button class="tab-btn" data-view="cadastro">Cadastro</button>
-      <button class="tab-btn" data-view="aprov">Aprovisionamento</button>
+      <button class="tab-btn active" data-view="mapa">Map &amp; Search</button>
+      <button class="tab-btn" data-view="cadastro">Parts</button>
+      <button class="tab-btn" data-view="aprov">Restocking</button>
     </nav>
   </header>
 
@@ -886,14 +886,14 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
     <div class="search-panel">
       <div class="section-head" style="margin-bottom:14px;">
         <span class="idx">01</span>
-        <h2>Pesquisar peça</h2>
+        <h2>Find a part</h2>
       </div>
       <div class="search-row">
-        <input type="text" id="search-input" placeholder="Digite o código da peça (ex: CL-14852)" autocomplete="off" spellcheck="false">
-        <button class="btn btn-primary" id="search-btn">Buscar</button>
+        <input type="text" id="search-input" placeholder="Type the part code (e.g. CL-14852)" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary" id="search-btn">Search</button>
         <div class="suggest-list" id="suggest-list"></div>
       </div>
-      <p class="search-hint">Digite o código e pressione Enter — o mapa atualiza automaticamente. Também é possível buscar por parte da descrição.</p>
+      <p class="search-hint">Type the code and press Enter. The map updates automatically. You can also search by part of the description.</p>
     </div>
 
     <div class="results-grid">
@@ -901,13 +901,13 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
       <div>
         <div class="info-card">
           <div class="info-card-head">
-            <h3>Informações da peça</h3>
+            <h3>Part details</h3>
             <span class="badge badge-grey" id="status-badge">—</span>
           </div>
           <div class="info-body">
-            <p class="info-desc" id="info-desc">Digite um código acima para localizar uma peça no estoque.</p>
+            <p class="info-desc" id="info-desc">Type a code above to find a part in the warehouse.</p>
             <div class="info-field-row">
-              <div class="info-field-label">Código</div>
+              <div class="info-field-label">Code</div>
               <div class="info-field-value" id="info-codigo">—</div>
             </div>
             <div class="info-field-row">
@@ -915,23 +915,23 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
               <div class="info-field-value" id="info-rack">—</div>
             </div>
             <div class="info-field-row">
-              <div class="info-field-label">Nível</div>
+              <div class="info-field-label">Level</div>
               <div class="info-field-value" id="info-nivel">—</div>
             </div>
-            <div class="location-callout" id="location-callout">Aguardando busca</div>
+            <div class="location-callout" id="location-callout">Waiting for a search</div>
             <div class="multi-loc-list" id="multi-loc-list"></div>
           </div>
         </div>
 
         <div class="info-card" style="margin-top:16px;">
-          <div class="info-card-head"><h3>Como usar</h3></div>
+          <div class="info-card-head"><h3>How to use</h3></div>
           <div class="info-body">
             <ul class="help-list">
-              <li><span class="help-num">1</span>Digite o código da peça no campo de busca.</li>
-              <li><span class="help-num">2</span>As informações da peça aparecem automaticamente ao lado.</li>
-              <li><span class="help-num">3</span>No mapa, o Rack correspondente fica destacado em amarelo.</li>
-              <li><span class="help-num">4</span>Dentro do rack, a posição exata do Nível fica destacada em vermelho.</li>
-              <li><span class="help-num">5</span>Siga até o corredor indicado e localize a posição marcada.</li>
+              <li><span class="help-num">1</span>Type the part code in the search field.</li>
+              <li><span class="help-num">2</span>The part details appear automatically on the side.</li>
+              <li><span class="help-num">3</span>On the map, the matching rack is highlighted in yellow.</li>
+              <li><span class="help-num">4</span>Inside the rack, the exact level is highlighted in red.</li>
+              <li><span class="help-num">5</span>Go to that aisle and find the marked position.</li>
             </ul>
           </div>
         </div>
@@ -940,11 +940,11 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
       <!-- Grid column -->
       <div class="grid-card">
         <div class="grid-card-head">
-          <h3>Mapa dos racks</h3>
+          <h3>Rack map</h3>
           <div class="legend">
             <div class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>Rack</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span>Posição exata</div>
-            <div class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span>Local especial</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span>Exact position</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span>Special location</div>
           </div>
         </div>
         <div class="grid-row">
@@ -954,7 +954,7 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
         <div class="special-wrap" style="width:100%; margin-top:20px;">
           <div class="section-head" style="margin-bottom:10px;">
             <span class="idx">02</span>
-            <h2 style="font-size:16px;">Localizações especiais</h2>
+            <h2 style="font-size:16px;">Special locations</h2>
           </div>
           <div class="special-grid" id="special-grid"></div>
         </div>
@@ -967,22 +967,22 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
 
     <div class="section-head">
       <span class="idx">01</span>
-      <h2>Base de peças cadastradas</h2>
+      <h2>Registered parts</h2>
     </div>
-    <p class="cad-stats" id="cad-stats">Carregando…</p>
+    <p class="cad-stats" id="cad-stats">Loading…</p>
 
     <div class="cad-toolbar">
-      <input type="search" id="cad-search" placeholder="Filtrar por código ou descrição…">
-      <select id="cad-filter-rack"><option value="">Todos os racks</option></select>
+      <input type="search" id="cad-search" placeholder="Filter by code or description…">
+      <select id="cad-filter-rack"><option value="">All racks</option></select>
       <select id="cad-filter-estoque">
-        <option value="">Toda situação</option>
-        <option value="STOCK POSITIVO">Stock Positivo</option>
-        <option value="STOCK MINIMO">Stock Mínimo</option>
-        <option value="STOCK NEGATIVO">Stock Negativo</option>
+        <option value="">All statuses</option>
+        <option value="STOCK POSITIVO">In stock</option>
+        <option value="STOCK MINIMO">Minimum stock</option>
+        <option value="STOCK NEGATIVO">Out of stock</option>
       </select>
-      <button class="btn btn-ghost toggle-btn" id="cad-filter-armarios-btn">🗄 Zonas especiais</button>
-      <button class="btn btn-ghost toggle-btn" id="cad-filter-duplicados-btn">🔀 Múltiplas localizações</button>
-      <button class="btn btn-primary" id="cad-new-btn">+ Nova peça</button>
+      <button class="btn btn-ghost toggle-btn" id="cad-filter-armarios-btn">🗄 Special zones</button>
+      <button class="btn btn-ghost toggle-btn" id="cad-filter-duplicados-btn">🔀 Multiple locations</button>
+      <button class="btn btn-primary" id="cad-new-btn">+ New part</button>
     </div>
 
     <div class="table-wrap">
@@ -990,10 +990,10 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
         <table class="cad-table">
           <thead>
             <tr>
-              <th>Código</th>
-              <th>Descrição</th>
+              <th>Code</th>
+              <th>Description</th>
               <th>Stock</th>
-              <th>Localização</th>
+              <th>Location</th>
               <th></th>
             </tr>
           </thead>
@@ -1007,55 +1007,55 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
 
     <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
-        <p class="search-hint" style="margin:0;">Alterações feitas aqui são salvas na hora para todo o departamento.</p>
-        <p class="search-hint" id="sap-last-update" style="margin:4px 0 0; font-weight:600;">Carregando última atualização do SAP…</p>
+        <p class="search-hint" style="margin:0;">Changes made here are saved instantly for the whole team.</p>
+        <p class="search-hint" id="sap-last-update" style="margin:4px 0 0; font-weight:600;">Loading last SAP update…</p>
       </div>
       <div class="export-bar">
-        <button class="btn btn-ghost btn-sm" id="import-sap-btn">📥 Atualizar Stock via SAP</button>
+        <button class="btn btn-ghost btn-sm" id="import-sap-btn">📥 Update stock from SAP</button>
         <input type="file" id="import-sap-input" accept=".xlsx,.xls,.xlsm,.csv" style="display:none;">
-        <button class="btn btn-ghost btn-sm" id="export-csv-btn">Exportar CSV</button>
-        <button class="btn btn-primary btn-sm" id="print-report-btn">🖨 Imprimir Relatório</button>
+        <button class="btn btn-ghost btn-sm" id="export-csv-btn">Export CSV</button>
+        <button class="btn btn-primary btn-sm" id="print-report-btn">🖨 Print report</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ VIEW: APROVISIONAMENTO TÉCNICOS ============ -->
+  <!-- ============ VIEW: TECHNICIAN RESTOCKING ============ -->
   <section class="view" id="view-aprov">
     <div class="search-panel">
       <div class="section-head" style="margin-bottom:14px;">
         <span class="idx">⚙</span>
-        <h2>Configurações de técnicos</h2>
+        <h2>Technician settings</h2>
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
-        <input type="text" id="tecnico-search-input" placeholder="Buscar técnico por número (ex: T03) ou nome…" autocomplete="off" style="flex:1; min-width:220px; padding:10px 12px;">
-        <button class="btn btn-primary btn-sm" id="tecnico-search-btn">Buscar</button>
-        <button class="btn btn-ghost btn-sm" id="tecnico-new-btn">+ Novo técnico</button>
+        <input type="text" id="tecnico-search-input" placeholder="Find a technician by number (e.g. T03) or name…" autocomplete="off" style="flex:1; min-width:220px; padding:10px 12px;">
+        <button class="btn btn-primary btn-sm" id="tecnico-search-btn">Search</button>
+        <button class="btn btn-ghost btn-sm" id="tecnico-new-btn">+ New technician</button>
       </div>
-      <p class="search-hint" style="margin:0 0 14px;">Digite o número do técnico e pressione Enter — as informações completas aparecem abaixo, com opção de editar.</p>
+      <p class="search-hint" style="margin:0 0 14px;">Type the technician number and press Enter. Their full details appear below, with an option to edit.</p>
       <div id="tecnico-search-results"></div>
     </div>
 
     <div class="search-panel">
       <div class="section-head" style="margin-bottom:14px;">
         <span class="idx">01</span>
-        <h2>Importar pedido de reabastecimento</h2>
+        <h2>Import restock request</h2>
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" id="import-aprov-btn">📥 Importar Export SAP (reabastecimento)</button>
+        <button class="btn btn-primary" id="import-aprov-btn">📥 Import SAP export (restock)</button>
         <input type="file" id="import-aprov-input" accept=".xlsx,.xls,.xlsm,.csv" style="display:none;">
-        <span class="search-hint" id="aprov-status" style="margin:0;">Nenhum arquivo importado ainda nesta sessão.</span>
+        <span class="search-hint" id="aprov-status" style="margin:0;">No file imported yet in this session.</span>
       </div>
-      <p class="search-hint">A localização (rack/nível) de cada peça é puxada automaticamente do nosso banco de dados. Isso não altera o estoque — só monta a lista de separação.</p>
+      <p class="search-hint">The location (rack/level) of each part is pulled automatically from the database. This doesn't change stock: it only builds the picking list.</p>
     </div>
 
     <div class="search-panel" id="aprov-results" style="display:none;">
       <div class="section-head" style="margin-bottom:14px;">
         <span class="idx">02</span>
-        <h2>Lista por técnico</h2>
+        <h2>List per technician</h2>
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
         <select id="aprov-filter-tecnico"></select>
-        <button class="btn btn-primary btn-sm" id="print-aprov-btn">🖨 Imprimir por Técnico</button>
+        <button class="btn btn-primary btn-sm" id="print-aprov-btn">🖨 Print per technician</button>
       </div>
       <div id="aprov-sem-local" style="display:none; margin-bottom:24px;"></div>
       <div id="aprov-groups"></div>
@@ -1064,34 +1064,34 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
 
 </div>
 
-<!-- ============ RELATÓRIO DE APROVISIONAMENTO PARA IMPRESSÃO ============ -->
+<!-- ============ PRINTABLE RESTOCK REPORT ============ -->
 <div id="print-aprov"></div>
 
-<!-- ============ RELATÓRIO PARA IMPRESSÃO ============ -->
+<!-- ============ PRINTABLE REPORT ============ -->
 <div id="print-report"></div>
 
 <!-- ============ MODAL: ADD / EDIT ============ -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal">
-    <h3 id="modal-title">Nova peça</h3>
-    <p class="sub">Preencha os dados de identificação e localização da peça.</p>
+    <h3 id="modal-title">New part</h3>
+    <p class="sub">Fill in the part's identification and location.</p>
     <form id="item-form">
       <div class="field">
-        <label for="f-codigo">Código da peça</label>
+        <label for="f-codigo">Part code</label>
         <input type="text" id="f-codigo" required>
-        <div class="field-error" id="err-codigo">Informe um código.</div>
+        <div class="field-error" id="err-codigo">Enter a code.</div>
       </div>
       <div class="field">
-        <label for="f-desc">Descrição</label>
+        <label for="f-desc">Description</label>
         <input type="text" id="f-desc" required>
-        <div class="field-error" id="err-desc">Informe uma descrição.</div>
+        <div class="field-error" id="err-desc">Enter a description.</div>
       </div>
       <div class="field">
         <label for="f-estoque">Stock</label>
         <select id="f-estoque">
-          <option value="STOCK POSITIVO">Stock Positivo</option>
-          <option value="STOCK MINIMO">Stock Mínimo</option>
-          <option value="STOCK NEGATIVO">Stock Negativo</option>
+          <option value="STOCK POSITIVO">In stock</option>
+          <option value="STOCK MINIMO">Minimum stock</option>
+          <option value="STOCK NEGATIVO">Out of stock</option>
         </select>
       </div>
       <div class="field-row2">
@@ -1100,13 +1100,13 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
           <select id="f-rack"></select>
         </div>
         <div class="field">
-          <label for="f-nivel">Nível</label>
+          <label for="f-nivel">Level</label>
           <input type="number" id="f-nivel" min="1" max="20" placeholder="1–20">
         </div>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Cancelar</button>
-        <button type="submit" class="btn btn-primary" id="modal-save-btn">Salvar</button>
+        <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="modal-save-btn">Save</button>
       </div>
     </form>
   </div>
@@ -1114,72 +1114,72 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
 
 <div class="modal-overlay" id="stats-modal-overlay">
   <div class="modal" style="max-width:760px;">
-    <h3 id="stats-modal-title">Lista de peças</h3>
+    <h3 id="stats-modal-title">Parts list</h3>
     <p class="sub" id="stats-modal-subtitle"></p>
     <div class="table-wrap" style="max-height:55vh; overflow-y:auto;">
       <div style="overflow-x:auto;">
         <table class="cad-table">
-          <thead><tr><th>Código</th><th>Descrição</th><th>Stock</th><th>Localização</th></tr></thead>
+          <thead><tr><th>Code</th><th>Description</th><th>Stock</th><th>Location</th></tr></thead>
           <tbody id="stats-modal-tbody"></tbody>
         </table>
       </div>
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn btn-ghost" id="stats-modal-close-btn">Fechar</button>
-      <button type="button" class="btn btn-primary" id="stats-modal-print-btn">🖨 Imprimir</button>
+      <button type="button" class="btn btn-ghost" id="stats-modal-close-btn">Close</button>
+      <button type="button" class="btn btn-primary" id="stats-modal-print-btn">🖨 Print</button>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="pin-modal-overlay">
   <div class="modal" style="max-width:320px;">
-    <h3>Confirmar PIN</h3>
-    <p class="sub">Digite o PIN de 4 dígitos para continuar.</p>
+    <h3>Confirm PIN</h3>
+    <p class="sub">Enter the 4-digit PIN to continue.</p>
     <div class="field">
       <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" style="text-align:center; font-size:24px; letter-spacing:10px;">
     </div>
     <div class="modal-actions">
-      <button type="button" class="btn btn-ghost" id="pin-cancel-btn">Cancelar</button>
-      <button type="button" class="btn btn-primary" id="pin-confirm-btn">Confirmar</button>
+      <button type="button" class="btn btn-ghost" id="pin-cancel-btn">Cancel</button>
+      <button type="button" class="btn btn-primary" id="pin-confirm-btn">Confirm</button>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="tecnico-modal-overlay">
   <div class="modal">
-    <h3 id="tecnico-modal-title">Novo técnico</h3>
-    <p class="sub">Código, nome, dia de rota e matrícula da carrinha.</p>
+    <h3 id="tecnico-modal-title">New technician</h3>
+    <p class="sub">Code, name, route day and van plate number.</p>
     <form id="tecnico-form">
       <div class="field">
-        <label for="tf-codigo">Código (ex: T930)</label>
+        <label for="tf-codigo">Code (e.g. T930)</label>
         <input type="text" id="tf-codigo" required>
-        <div class="field-error" id="tecnico-err-codigo">Informe um código válido.</div>
+        <div class="field-error" id="tecnico-err-codigo">Enter a valid code.</div>
       </div>
       <div class="field">
-        <label for="tf-nome">Nome</label>
+        <label for="tf-nome">Name</label>
         <input type="text" id="tf-nome" required>
-        <div class="field-error" id="tecnico-err-nome">Informe um nome.</div>
+        <div class="field-error" id="tecnico-err-nome">Enter a name.</div>
       </div>
       <div class="field-row2">
         <div class="field">
-          <label for="tf-dia">Dia da rota</label>
+          <label for="tf-dia">Route day</label>
           <select id="tf-dia">
             <option value="">—</option>
-            <option>Segunda</option>
-            <option>Terça</option>
-            <option>Quarta</option>
-            <option>Quinta</option>
-            <option>Sexta</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
           </select>
         </div>
         <div class="field">
-          <label for="tf-matricula">Matrícula</label>
+          <label for="tf-matricula">Plate number</label>
           <input type="text" id="tf-matricula" placeholder="XX-00-XX">
         </div>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" id="tecnico-modal-cancel-btn">Cancelar</button>
-        <button type="submit" class="btn btn-primary" id="tecnico-modal-save-btn">Salvar</button>
+        <button type="button" class="btn btn-ghost" id="tecnico-modal-cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="tecnico-modal-save-btn">Save</button>
       </div>
     </form>
   </div>
@@ -1188,9 +1188,9 @@ table.cad-table tbody tr:hover{ background:var(--panel-2); }
 <div class="toast" id="toast"></div>
 
 <script type="module">
-/* ===== DEMO: Firestore simulado no browser (dados fictícios em localStorage) ===== */
+/* ===== DEMO: Firestore simulated in the browser (fictional data in localStorage) ===== */
 import * as XLSX from "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm";
-const __KEY = 'stockmap-demo-v1';
+const __KEY = 'stockmap-demo-v2-en';
 let __db = {};
 try { __db = JSON.parse(localStorage.getItem(__KEY) || '{}'); } catch(e) { __db = {}; }
 const __save = () => { try { localStorage.setItem(__KEY, JSON.stringify(__db)); } catch(e) {} };
@@ -1248,7 +1248,7 @@ window.addEventListener('error', (e)=>{
   console.error('Erro não tratado:', e.error || e.message);
   const t = document.getElementById('toast');
   if(t){
-    t.textContent = 'Erro: ' + (e.message || 'algo deu errado');
+    t.textContent = 'Error: ' + (e.message || 'something went wrong');
     t.classList.add('show');
     setTimeout(()=>t.classList.remove('show'), 6000);
   }
@@ -1257,11 +1257,11 @@ const sapStatusDoc = doc(db, 'meta', 'sap_status');
 
 const RACK_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
 const LEVELS = Array.from({length:20}, (_,i)=>i+1);
-const SPECIAL_LOCATIONS = [{"code": "Z-01", "name": "Zona pequenas peças"}, {"code": "Z-02", "name": "Bancada de testes"}, {"code": "Z-03", "name": "Armazém exterior"}, {"code": "Z-04", "name": "Devoluções"}, {"code": "OUTROS", "name": "Outros"}];
+const SPECIAL_LOCATIONS = [{"code": "Z-01", "name": "Small parts zone"}, {"code": "Z-02", "name": "Test bench"}, {"code": "Z-03", "name": "Outdoor storage"}, {"code": "Z-04", "name": "Returns"}, {"code": "OUTROS", "name": "Other"}];
 const NO_LOCATION = "SEM LOCALIZACAO";
 
 /* RAW_DATA is injected below as [codigo, descricao, estoque, rack, nivel][] */
-const RAW_DATA = [["CL-14852", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "D", 15], ["CL-50851", "TUBO COBRE 3/8", "STOCK NEGATIVO", "A", 10], ["CL-64104", "SUPORTE PAREDE 450MM", "STOCK POSITIVO", "D", 13], ["CL-96831", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "G", 17], ["CL-70515", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "H", 2], ["CL-67949", "SENSOR TEMPERATURA NTC 10K", "STOCK POSITIVO", "G", 3], ["CL-23864", "LAMELA ORIENTÁVEL CINZA", "STOCK POSITIVO", "F", 7], ["CL-67592", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "C", 10], ["CL-66906", "PRESSOSTATO ALTA 42 BAR", "STOCK MINIMO", "B", 13], ["CL-88941", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "Z-04", 8], ["CL-74774", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "C", 2], ["CL-84302", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "E", 7], ["CL-74611", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "G", 12], ["CL-37256", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "Z-03", 6], ["CL-20628", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "F", 8], ["CL-24838", "RELÉ 230V", "STOCK NEGATIVO", "F", 7], ["CL-14909", "LAMELA ORIENTÁVEL CINZA", "STOCK POSITIVO", "Z-02", 5], ["CL-13179", "FUSÍVEL CERÂMICO 5A", "STOCK MINIMO", "Z-04", 7], ["CL-19758", "PLACA ELETRÓNICA DISPLAY", "STOCK MINIMO", "D", 8], ["CL-84254", "PRESSOSTATO ALTA 42 BAR", "STOCK MINIMO", "A", 12], ["CL-20481", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "G", 5], ["CL-58787", "ISOLAMENTO TUBO 9MM", "STOCK POSITIVO", "J", 3], ["CL-63607", "BOBINA VÁLVULA 4 VIAS 230V", "STOCK POSITIVO", "E", 3], ["CL-21018", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "Z-02", 5], ["CL-48725", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "Z-02", 2], ["CL-42905", "FUSÍVEL CERÂMICO 5A", "STOCK MINIMO", "C", 16], ["CL-89715", "COMANDO À DISTÂNCIA MODELO K1", "STOCK MINIMO", "Z-01", 8], ["CL-47302", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "F", 1], ["CL-59226", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "Z-01", 5], ["CL-35962", "RELÉ 12V", "STOCK POSITIVO", "I", 3], ["CL-13802", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "I", 18], ["CL-29830", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "H", 19], ["CL-92793", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "G", 2], ["CL-79239", "HÉLICE VENTILADOR 400MM", "STOCK POSITIVO", "A", 17], ["CL-23289", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "C", 18], ["CL-53905", "FUSÍVEL CERÂMICO 5A", "STOCK NEGATIVO", "E", 11], ["CL-33978", "FUSÍVEL CERÂMICO 5A", "STOCK POSITIVO", "E", 5], ["CL-57204", "SUPORTE PAREDE 450MM", "STOCK POSITIVO", "D", 3], ["CL-71614", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "J", 20], ["CL-56067", "RELÉ 230V", "STOCK POSITIVO", "I", 7], ["CL-86214", "TUBO COBRE 3/8", "STOCK POSITIVO", "E", 12], ["CL-94474", "BOMBA CONDENSADOS MINI", "STOCK MINIMO", "I", 5], ["CL-67731", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "I", 20], ["CL-81349", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "Z-03", 8], ["CL-35551", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "F", 12], ["CL-93743", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "Z-01", 10], ["CL-44829", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "F", 14], ["CL-94473", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "D", 1], ["CL-71027", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "E", 8], ["CL-72784", "PLACA ELETRÓNICA DISPLAY", "STOCK MINIMO", "A", 20], ["CL-84417", "TUBO COBRE 1/4", "STOCK POSITIVO", "H", 9], ["CL-30849", "TUBO COBRE 1/2", "STOCK POSITIVO", "H", 13], ["CL-72928", "PARAFUSO AUTOROSCANTE 3.9x13", "STOCK POSITIVO", "I", 8], ["CL-41377", "HÉLICE VENTILADOR 450MM", "STOCK POSITIVO", "D", 7], ["CL-70984", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "H", 6], ["CL-83207", "PLACA ELETRÓNICA DISPLAY", "STOCK POSITIVO", "OUTROS", 4], ["CL-75615", "BOMBA CONDENSADOS CALHA", "STOCK MINIMO", "D", 15], ["CL-47674", "MOTOR VENTILADOR INTERIOR 35W", "STOCK POSITIVO", "G", 16], ["CL-28677", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "B", 19], ["CL-37307", "MOTOR LAMELA SÍNCRONO", "STOCK POSITIVO", "H", 6], ["CL-51849", "BOMBA CONDENSADOS CALHA", "STOCK POSITIVO", "J", 7], ["CL-66875", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "G", 15], ["CL-40327", "TUBO COBRE 1/2", "STOCK POSITIVO", "G", 1], ["CL-80215", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "F", 9], ["CL-53625", "BOMBA CONDENSADOS CALHA", "STOCK NEGATIVO", "C", 18], ["CL-60704", "TUBO COBRE 3/8", "STOCK POSITIVO", "D", 3], ["CL-91736", "RELÉ 12V", "STOCK POSITIVO", "D", 16], ["CL-45420", "SUPORTE PAREDE 450MM", "STOCK POSITIVO", "Z-03", 10], ["CL-50871", "RELÉ 230V", "STOCK POSITIVO", "F", 11], ["CL-21725", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "C", 14], ["CL-96185", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK MINIMO", "J", 13], ["CL-88101", "CONDENSADOR ARRANQUE 35UF", "STOCK NEGATIVO", "F", 5], ["CL-77881", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "C", 8], ["CL-71897", "HÉLICE VENTILADOR 450MM", "STOCK POSITIVO", "F", 15], ["CL-55992", "PARAFUSO AUTOROSCANTE 3.9x13", "STOCK POSITIVO", "F", 20], ["CL-58398", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "C", 17], ["CL-80335", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "A", 3], ["CL-72227", "FILTRO DE AR CARVÃO ATIVO", "STOCK POSITIVO", "G", 16], ["CL-66429", "MOTOR VENTILADOR INTERIOR 35W", "STOCK MINIMO", "G", 12], ["CL-57931", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "D", 2], ["CL-25431", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "E", 14], ["CL-47132", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "A", 10], ["CL-40696", "MOTOR LAMELA SÍNCRONO", "STOCK POSITIVO", "D", 18], ["CL-78649", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "A", 19], ["CL-16794", "RELÉ 230V", "STOCK POSITIVO", "H", 11], ["CL-49877", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK POSITIVO", "OUTROS", 3], ["CL-37877", "SENSOR TEMPERATURA NTC 10K", "STOCK POSITIVO", "C", 12], ["CL-40089", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK POSITIVO", "C", 13], ["CL-53427", "ISOLAMENTO TUBO 9MM", "STOCK POSITIVO", "G", 4], ["CL-81553", "FILTRO DE AR CARVÃO ATIVO", "STOCK MINIMO", "I", 10], ["CL-56742", "SENSOR TEMPERATURA NTC 20K", "STOCK POSITIVO", "A", 11], ["CL-44327", "FILTRO DE AR FINO", "STOCK POSITIVO", "E", 10], ["CL-16456", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "I", 15], ["CL-35656", "ISOLAMENTO TUBO 9MM", "STOCK POSITIVO", "E", 9], ["CL-89084", "TUBO COBRE 1/2", "STOCK MINIMO", "B", 12], ["CL-42565", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "G", 10], ["CL-55554", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK NEGATIVO", "A", 3], ["CL-98080", "TUBO COBRE 1/4", "STOCK POSITIVO", "H", 10], ["CL-79562", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "H", 18], ["CL-68844", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "Z-02", 3], ["CL-18108", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "D", 2], ["CL-79610", "FILTRO DE AR FINO", "STOCK POSITIVO", "I", 6], ["CL-54571", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "OUTROS", 3], ["CL-46043", "PARAFUSO AUTOROSCANTE 3.9x13", "STOCK MINIMO", "E", 17], ["CL-76496", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "B", 15], ["CL-34983", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "C", 4], ["CL-99485", "MOTOR VENTILADOR INTERIOR 35W", "STOCK MINIMO", "C", 3], ["CL-77093", "MOTOR LAMELA STEP 12V", "STOCK POSITIVO", "D", 14], ["CL-45457", "FILTRO DE AR FINO", "STOCK POSITIVO", "Z-03", 1], ["CL-78347", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "B", 9], ["CL-33562", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "J", 10], ["CL-17447", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "B", 17], ["CL-42529", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK POSITIVO", "Z-03", 2], ["CL-27139", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "A", 15], ["CL-95187", "PLACA ELETRÓNICA DISPLAY", "STOCK NEGATIVO", "G", 3], ["CL-29811", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "C", 20], ["CL-10179", "CABO INTERLIGAÇÃO 4x1.5", "STOCK POSITIVO", "A", 10], ["CL-62200", "SENSOR TEMPERATURA NTC 20K", "STOCK MINIMO", "Z-02", 3], ["CL-31062", "MOTOR LAMELA STEP 12V", "STOCK NEGATIVO", "B", 9], ["CL-52678", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "I", 7], ["CL-77237", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "I", 5], ["CL-58793", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "C", 9], ["CL-72299", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "A", 14], ["CL-12858", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "H", 19], ["CL-93409", "BUJÃO CARGA 5/16 SAE", "STOCK POSITIVO", "J", 6], ["CL-67990", "RELÉ 230V", "STOCK POSITIVO", "Z-03", 2], ["CL-91552", "BUJÃO CARGA 1/4 SAE", "STOCK MINIMO", "C", 5], ["CL-35243", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "A", 11], ["CL-10250", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "B", 4], ["CL-21947", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "E", 14], ["CL-36664", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "Z-04", 8], ["CL-28251", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "D", 1], ["CL-52965", "MOTOR LAMELA STEP 12V", "STOCK MINIMO", "J", 3], ["CL-49071", "HÉLICE VENTILADOR 400MM", "STOCK NEGATIVO", "E", 17], ["CL-81913", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "Z-01", 9], ["CL-55605", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "B", 4], ["CL-90949", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "H", 18], ["CL-77196", "LAMELA ORIENTÁVEL CINZA", "STOCK MINIMO", "E", 1], ["CL-93928", "BUJÃO CARGA 5/16 SAE", "STOCK POSITIVO", "G", 20], ["CL-69267", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "B", 15], ["CL-21130", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "Z-02", 1], ["CL-15486", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "B", 13], ["CL-83434", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "J", 19], ["CL-18484", "MOTOR LAMELA STEP 12V", "STOCK POSITIVO", "I", 11], ["CL-19012", "MOTOR VENTILADOR INTERIOR 20W", "STOCK MINIMO", "H", 3], ["CL-22021", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "A", 2], ["CL-76005", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "OUTROS", 8], ["CL-55812", "HÉLICE VENTILADOR 450MM", "STOCK NEGATIVO", "D", 4], ["CL-78578", "SENSOR TEMPERATURA NTC 10K", "STOCK MINIMO", "E", 18], ["CL-16765", "ISOLAMENTO TUBO 13MM", "STOCK MINIMO", "C", 8], ["CL-50397", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "F", 15], ["CL-27251", "GÁS REFRIGERANTE R410A 5KG", "STOCK NEGATIVO", "C", 8], ["CL-23034", "CABO INTERLIGAÇÃO 4x1.5", "STOCK POSITIVO", "J", 7], ["CL-95150", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "Z-04", 7], ["CL-91978", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK POSITIVO", "C", 2], ["CL-74202", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "I", 15], ["CL-54580", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "J", 15], ["CL-21265", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "Z-01", 9], ["CL-43175", "SENSOR TEMPERATURA NTC 20K", "STOCK MINIMO", "D", 4], ["CL-99508", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK NEGATIVO", "B", 1], ["CL-66560", "SENSOR TEMPERATURA NTC 20K", "STOCK NEGATIVO", "G", 7], ["CL-99087", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "E", 4], ["CL-17952", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "J", 15], ["CL-33900", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "Z-04", 9], ["CL-70158", "TUBO COBRE 3/8", "STOCK POSITIVO", "H", 9], ["CL-70411", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "Z-01", 9], ["CL-46331", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "H", 17], ["CL-65642", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "D", 19], ["CL-46127", "FUSÍVEL CERÂMICO 5A", "STOCK POSITIVO", "J", 3], ["CL-77847", "HÉLICE VENTILADOR 450MM", "STOCK POSITIVO", "A", 9], ["CL-49577", "TUBO COBRE 1/2", "STOCK POSITIVO", "G", 11], ["CL-64660", "RELÉ 12V", "STOCK MINIMO", "OUTROS", 3], ["CL-36661", "BOBINA VÁLVULA 4 VIAS 230V", "STOCK POSITIVO", "H", 3], ["CL-43008", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "J", 11], ["CL-72733", "HÉLICE VENTILADOR 400MM", "STOCK MINIMO", "Z-01", 4], ["CL-49520", "CABO INTERLIGAÇÃO 5x2.5", "STOCK NEGATIVO", "F", 8], ["CL-97087", "MOTOR LAMELA SÍNCRONO", "STOCK POSITIVO", "E", 10], ["CL-35704", "BUJÃO CARGA 5/16 SAE", "STOCK MINIMO", "D", 2], ["CL-74132", "PLACA ELETRÓNICA DISPLAY", "STOCK POSITIVO", "B", 17], ["CL-28554", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "I", 2], ["CL-35219", "BOMBA CONDENSADOS CALHA", "STOCK POSITIVO", "OUTROS", 2], ["CL-48411", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "E", 15], ["CL-83049", "BOMBA CONDENSADOS MINI", "STOCK POSITIVO", "Z-02", 2], ["CL-62175", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "Z-04", 1], ["CL-45248", "COMANDO À DISTÂNCIA MODELO K1", "STOCK MINIMO", "E", 3], ["CL-21073", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK POSITIVO", "I", 10], ["CL-78467", "SUPORTE PAREDE 550MM", "STOCK NEGATIVO", "Z-04", 2], ["CL-60296", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "D", 10], ["CL-54833", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "A", 3], ["CL-47959", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "J", 10], ["CL-78838", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "H", 10], ["CL-56744", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "G", 3], ["CL-36898", "RELÉ 12V", "STOCK POSITIVO", "D", 8], ["CL-13389", "GÁS REFRIGERANTE R410A 5KG", "STOCK MINIMO", "B", 7], ["CL-66105", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "E", 4], ["CL-73417", "HÉLICE VENTILADOR 400MM", "STOCK POSITIVO", "Z-03", 5], ["CL-62473", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "Z-04", 6], ["CL-42040", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "D", 12], ["CL-32382", "BOMBA CONDENSADOS MINI", "STOCK POSITIVO", "E", 9], ["CL-80149", "PLACA ELETRÓNICA DISPLAY", "STOCK POSITIVO", "H", 9], ["CL-20154", "TUBO COBRE 1/4", "STOCK POSITIVO", "E", 20], ["CL-61571", "RELÉ 12V", "STOCK POSITIVO", "OUTROS", 3], ["CL-93419", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "F", 17], ["CL-26981", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "E", 13], ["CL-80984", "HÉLICE VENTILADOR 400MM", "STOCK POSITIVO", "D", 20], ["CL-34000", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "C", 6], ["CL-17812", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "I", 14], ["CL-88707", "LAMELA ORIENTÁVEL CINZA", "STOCK NEGATIVO", "B", 12], ["CL-29772", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "OUTROS", 2], ["CL-85796", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "Z-03", 4], ["CL-15663", "FILTRO DE AR FINO", "STOCK POSITIVO", "B", 6], ["CL-35300", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "H", 1], ["CL-44194", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "A", 18], ["CL-34315", "RELÉ 230V", "STOCK POSITIVO", "H", 2], ["CL-11513", "COMANDO À DISTÂNCIA MODELO K1", "STOCK POSITIVO", "E", 20], ["CL-36553", "SENSOR TEMPERATURA NTC 10K", "STOCK MINIMO", "Z-01", 7], ["CL-95566", "BOMBA CONDENSADOS MINI", "STOCK POSITIVO", "E", 16], ["CL-15701", "BUJÃO CARGA 5/16 SAE", "STOCK NEGATIVO", "A", 20], ["CL-29577", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "H", 11], ["CL-89817", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK NEGATIVO", "Z-04", 3], ["CL-15290", "LAMELA ORIENTÁVEL CINZA", "STOCK MINIMO", "A", 7], ["CL-70963", "RELÉ 12V", "STOCK POSITIVO", "E", 4], ["CL-60926", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "H", 6], ["CL-99434", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "B", 18], ["CL-77703", "TUBO COBRE 1/4", "STOCK POSITIVO", "B", 18], ["CL-20561", "MOTOR VENTILADOR INTERIOR 35W", "STOCK POSITIVO", "E", 5], ["CL-88567", "BOBINA VÁLVULA 4 VIAS 230V", "STOCK POSITIVO", "A", 11], ["CL-12416", "FILTRO DE AR CARVÃO ATIVO", "STOCK POSITIVO", "D", 17], ["CL-10474", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "I", 11], ["CL-58064", "HÉLICE VENTILADOR 400MM", "STOCK MINIMO", "D", 18], ["CL-26772", "CABO INTERLIGAÇÃO 4x1.5", "STOCK POSITIVO", "G", 4], ["CL-33980", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "H", 9], ["CL-28856", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK POSITIVO", "Z-01", 5]];
+const RAW_DATA = [["CL-14852", "ADJUSTABLE LOUVER WHITE", "STOCK POSITIVO", "D", 15], ["CL-50851", "COPPER PIPE 3/8", "STOCK NEGATIVO", "A", 10], ["CL-64104", "WALL BRACKET 450MM", "STOCK POSITIVO", "D", 13], ["CL-96831", "START CAPACITOR 45UF", "STOCK POSITIVO", "G", 17], ["CL-70515", "INDOOR FAN MOTOR 20W", "STOCK POSITIVO", "H", 2], ["CL-67949", "TEMPERATURE SENSOR NTC 10K", "STOCK POSITIVO", "G", 3], ["CL-23864", "ADJUSTABLE LOUVER GREY", "STOCK POSITIVO", "F", 7], ["CL-67592", "ADJUSTABLE LOUVER WHITE", "STOCK POSITIVO", "C", 10], ["CL-66906", "HIGH PRESSURE SWITCH 42 BAR", "STOCK MINIMO", "B", 13], ["CL-88941", "OUTDOOR FAN MOTOR 60W", "STOCK POSITIVO", "Z-04", 8], ["CL-74774", "OUTDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "C", 2], ["CL-84302", "ADJUSTABLE LOUVER WHITE", "STOCK POSITIVO", "E", 7], ["CL-74611", "INTERCONNECT CABLE 5x2.5", "STOCK POSITIVO", "G", 12], ["CL-37256", "OUTDOOR FAN MOTOR 60W", "STOCK POSITIVO", "Z-03", 6], ["CL-20628", "INTERCONNECT CABLE 5x2.5", "STOCK POSITIVO", "F", 8], ["CL-24838", "RELAY 230V", "STOCK NEGATIVO", "F", 7], ["CL-14909", "ADJUSTABLE LOUVER GREY", "STOCK POSITIVO", "Z-02", 5], ["CL-13179", "CERAMIC FUSE 5A", "STOCK MINIMO", "Z-04", 7], ["CL-19758", "DISPLAY CIRCUIT BOARD", "STOCK MINIMO", "D", 8], ["CL-84254", "HIGH PRESSURE SWITCH 42 BAR", "STOCK MINIMO", "A", 12], ["CL-20481", "REFRIGERANT GAS R410A 5KG", "STOCK POSITIVO", "G", 5], ["CL-58787", "PIPE INSULATION 9MM", "STOCK POSITIVO", "J", 3], ["CL-63607", "4-WAY VALVE COIL 230V", "STOCK POSITIVO", "E", 3], ["CL-21018", "UNIVERSAL REMOTE CONTROL", "STOCK POSITIVO", "Z-02", 5], ["CL-48725", "UNIVERSAL REMOTE CONTROL", "STOCK POSITIVO", "Z-02", 2], ["CL-42905", "CERAMIC FUSE 5A", "STOCK MINIMO", "C", 16], ["CL-89715", "REMOTE CONTROL MODEL K1", "STOCK MINIMO", "Z-01", 8], ["CL-47302", "INDOOR FAN MOTOR 20W", "STOCK POSITIVO", "F", 1], ["CL-59226", "CERAMIC FUSE 3.15A", "STOCK POSITIVO", "Z-01", 5], ["CL-35962", "RELAY 12V", "STOCK POSITIVO", "I", 3], ["CL-13802", "PIPE INSULATION 13MM", "STOCK POSITIVO", "I", 18], ["CL-29830", "OUTDOOR FAN MOTOR 40W", "STOCK POSITIVO", "H", 19], ["CL-92793", "CERAMIC FUSE 3.15A", "STOCK POSITIVO", "G", 2], ["CL-79239", "FAN BLADE 400MM", "STOCK POSITIVO", "A", 17], ["CL-23289", "HIGH PRESSURE SWITCH 42 BAR", "STOCK POSITIVO", "C", 18], ["CL-53905", "CERAMIC FUSE 5A", "STOCK NEGATIVO", "E", 11], ["CL-33978", "CERAMIC FUSE 5A", "STOCK POSITIVO", "E", 5], ["CL-57204", "WALL BRACKET 450MM", "STOCK POSITIVO", "D", 3], ["CL-71614", "START CAPACITOR 2.5UF", "STOCK POSITIVO", "J", 20], ["CL-56067", "RELAY 230V", "STOCK POSITIVO", "I", 7], ["CL-86214", "COPPER PIPE 3/8", "STOCK POSITIVO", "E", 12], ["CL-94474", "CONDENSATE PUMP MINI", "STOCK MINIMO", "I", 5], ["CL-67731", "UNIVERSAL REMOTE CONTROL", "STOCK POSITIVO", "I", 20], ["CL-81349", "START CAPACITOR 45UF", "STOCK POSITIVO", "Z-03", 8], ["CL-35551", "CERAMIC FUSE 3.15A", "STOCK POSITIVO", "F", 12], ["CL-93743", "ROTARY COMPRESSOR 12000 BTU", "STOCK POSITIVO", "Z-01", 10], ["CL-44829", "PIPE INSULATION 13MM", "STOCK POSITIVO", "F", 14], ["CL-94473", "HIGH PRESSURE SWITCH 42 BAR", "STOCK POSITIVO", "D", 1], ["CL-71027", "ROTARY COMPRESSOR 18000 BTU", "STOCK POSITIVO", "E", 8], ["CL-72784", "DISPLAY CIRCUIT BOARD", "STOCK MINIMO", "A", 20], ["CL-84417", "COPPER PIPE 1/4", "STOCK POSITIVO", "H", 9], ["CL-30849", "COPPER PIPE 1/2", "STOCK POSITIVO", "H", 13], ["CL-72928", "SELF-TAPPING SCREW 3.9x13", "STOCK POSITIVO", "I", 8], ["CL-41377", "FAN BLADE 450MM", "STOCK POSITIVO", "D", 7], ["CL-70984", "REFRIGERANT GAS R32 3KG", "STOCK POSITIVO", "H", 6], ["CL-83207", "DISPLAY CIRCUIT BOARD", "STOCK POSITIVO", "OUTROS", 4], ["CL-75615", "CONDENSATE PUMP TRUNKING", "STOCK MINIMO", "D", 15], ["CL-47674", "INDOOR FAN MOTOR 35W", "STOCK POSITIVO", "G", 16], ["CL-28677", "CHARGING PORT 1/4 SAE", "STOCK POSITIVO", "B", 19], ["CL-37307", "LOUVER SYNCHRONOUS MOTOR", "STOCK POSITIVO", "H", 6], ["CL-51849", "CONDENSATE PUMP TRUNKING", "STOCK POSITIVO", "J", 7], ["CL-66875", "START CAPACITOR 2.5UF", "STOCK POSITIVO", "G", 15], ["CL-40327", "COPPER PIPE 1/2", "STOCK POSITIVO", "G", 1], ["CL-80215", "SELF-TAPPING SCREW 4.2x16", "STOCK POSITIVO", "F", 9], ["CL-53625", "CONDENSATE PUMP TRUNKING", "STOCK NEGATIVO", "C", 18], ["CL-60704", "COPPER PIPE 3/8", "STOCK POSITIVO", "D", 3], ["CL-91736", "RELAY 12V", "STOCK POSITIVO", "D", 16], ["CL-45420", "WALL BRACKET 450MM", "STOCK POSITIVO", "Z-03", 10], ["CL-50871", "RELAY 230V", "STOCK POSITIVO", "F", 11], ["CL-21725", "UNIVERSAL REMOTE CONTROL", "STOCK POSITIVO", "C", 14], ["CL-96185", "INDOOR UNIT CIRCUIT BOARD", "STOCK MINIMO", "J", 13], ["CL-88101", "START CAPACITOR 35UF", "STOCK NEGATIVO", "F", 5], ["CL-77881", "REFRIGERANT GAS R32 3KG", "STOCK POSITIVO", "C", 8], ["CL-71897", "FAN BLADE 450MM", "STOCK POSITIVO", "F", 15], ["CL-55992", "SELF-TAPPING SCREW 3.9x13", "STOCK POSITIVO", "F", 20], ["CL-58398", "OUTDOOR FAN MOTOR 40W", "STOCK POSITIVO", "C", 17], ["CL-80335", "OUTDOOR FAN MOTOR 60W", "STOCK POSITIVO", "A", 3], ["CL-72227", "ACTIVATED CARBON AIR FILTER", "STOCK POSITIVO", "G", 16], ["CL-66429", "INDOOR FAN MOTOR 35W", "STOCK MINIMO", "G", 12], ["CL-57931", "ROTARY COMPRESSOR 9000 BTU", "STOCK POSITIVO", "D", 2], ["CL-25431", "REFRIGERANT GAS R32 3KG", "STOCK POSITIVO", "E", 14], ["CL-47132", "HIGH PRESSURE SWITCH 42 BAR", "STOCK POSITIVO", "A", 10], ["CL-40696", "LOUVER SYNCHRONOUS MOTOR", "STOCK POSITIVO", "D", 18], ["CL-78649", "OUTDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "A", 19], ["CL-16794", "RELAY 230V", "STOCK POSITIVO", "H", 11], ["CL-49877", "INDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "OUTROS", 3], ["CL-37877", "TEMPERATURE SENSOR NTC 10K", "STOCK POSITIVO", "C", 12], ["CL-40089", "ELECTRONIC EXPANSION VALVE", "STOCK POSITIVO", "C", 13], ["CL-53427", "PIPE INSULATION 9MM", "STOCK POSITIVO", "G", 4], ["CL-81553", "ACTIVATED CARBON AIR FILTER", "STOCK MINIMO", "I", 10], ["CL-56742", "TEMPERATURE SENSOR NTC 20K", "STOCK POSITIVO", "A", 11], ["CL-44327", "FINE AIR FILTER", "STOCK POSITIVO", "E", 10], ["CL-16456", "CERAMIC FUSE 3.15A", "STOCK POSITIVO", "I", 15], ["CL-35656", "PIPE INSULATION 9MM", "STOCK POSITIVO", "E", 9], ["CL-89084", "COPPER PIPE 1/2", "STOCK MINIMO", "B", 12], ["CL-42565", "WALL BRACKET 550MM", "STOCK POSITIVO", "G", 10], ["CL-55554", "ELECTRONIC EXPANSION VALVE", "STOCK NEGATIVO", "A", 3], ["CL-98080", "COPPER PIPE 1/4", "STOCK POSITIVO", "H", 10], ["CL-79562", "SELF-TAPPING SCREW 4.2x16", "STOCK POSITIVO", "H", 18], ["CL-68844", "WALL BRACKET 550MM", "STOCK POSITIVO", "Z-02", 3], ["CL-18108", "ROTARY COMPRESSOR 9000 BTU", "STOCK POSITIVO", "D", 2], ["CL-79610", "FINE AIR FILTER", "STOCK POSITIVO", "I", 6], ["CL-54571", "OUTDOOR FAN MOTOR 60W", "STOCK POSITIVO", "OUTROS", 3], ["CL-46043", "SELF-TAPPING SCREW 3.9x13", "STOCK MINIMO", "E", 17], ["CL-76496", "ADJUSTABLE LOUVER WHITE", "STOCK POSITIVO", "B", 15], ["CL-34983", "OUTDOOR FAN MOTOR 60W", "STOCK POSITIVO", "C", 4], ["CL-99485", "INDOOR FAN MOTOR 35W", "STOCK MINIMO", "C", 3], ["CL-77093", "LOUVER STEPPER MOTOR 12V", "STOCK POSITIVO", "D", 14], ["CL-45457", "FINE AIR FILTER", "STOCK POSITIVO", "Z-03", 1], ["CL-78347", "SELF-TAPPING SCREW 4.2x16", "STOCK POSITIVO", "B", 9], ["CL-33562", "ROTARY COMPRESSOR 18000 BTU", "STOCK POSITIVO", "J", 10], ["CL-17447", "TEMPERATURE SENSOR NTC 5K", "STOCK POSITIVO", "B", 17], ["CL-42529", "INDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "Z-03", 2], ["CL-27139", "START CAPACITOR 45UF", "STOCK POSITIVO", "A", 15], ["CL-95187", "DISPLAY CIRCUIT BOARD", "STOCK NEGATIVO", "G", 3], ["CL-29811", "START CAPACITOR 35UF", "STOCK POSITIVO", "C", 20], ["CL-10179", "INTERCONNECT CABLE 4x1.5", "STOCK POSITIVO", "A", 10], ["CL-62200", "TEMPERATURE SENSOR NTC 20K", "STOCK MINIMO", "Z-02", 3], ["CL-31062", "LOUVER STEPPER MOTOR 12V", "STOCK NEGATIVO", "B", 9], ["CL-52678", "TEMPERATURE SENSOR NTC 5K", "STOCK POSITIVO", "I", 7], ["CL-77237", "OUTDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "I", 5], ["CL-58793", "SELF-TAPPING SCREW 4.2x16", "STOCK POSITIVO", "C", 9], ["CL-72299", "INTERCONNECT CABLE 5x2.5", "STOCK POSITIVO", "A", 14], ["CL-12858", "WALL BRACKET 550MM", "STOCK POSITIVO", "H", 19], ["CL-93409", "CHARGING PORT 5/16 SAE", "STOCK POSITIVO", "J", 6], ["CL-67990", "RELAY 230V", "STOCK POSITIVO", "Z-03", 2], ["CL-91552", "CHARGING PORT 1/4 SAE", "STOCK MINIMO", "C", 5], ["CL-35243", "REFRIGERANT GAS R32 3KG", "STOCK POSITIVO", "A", 11], ["CL-10250", "START CAPACITOR 2.5UF", "STOCK POSITIVO", "B", 4], ["CL-21947", "HIGH PRESSURE SWITCH 42 BAR", "STOCK POSITIVO", "E", 14], ["CL-36664", "PIPE INSULATION 13MM", "STOCK POSITIVO", "Z-04", 8], ["CL-28251", "START CAPACITOR 35UF", "STOCK POSITIVO", "D", 1], ["CL-52965", "LOUVER STEPPER MOTOR 12V", "STOCK MINIMO", "J", 3], ["CL-49071", "FAN BLADE 400MM", "STOCK NEGATIVO", "E", 17], ["CL-81913", "START CAPACITOR 35UF", "STOCK POSITIVO", "Z-01", 9], ["CL-55605", "CHARGING PORT 1/4 SAE", "STOCK POSITIVO", "B", 4], ["CL-90949", "OUTDOOR FAN MOTOR 40W", "STOCK POSITIVO", "H", 18], ["CL-77196", "ADJUSTABLE LOUVER GREY", "STOCK MINIMO", "E", 1], ["CL-93928", "CHARGING PORT 5/16 SAE", "STOCK POSITIVO", "G", 20], ["CL-69267", "TEMPERATURE SENSOR NTC 5K", "STOCK POSITIVO", "B", 15], ["CL-21130", "START CAPACITOR 35UF", "STOCK POSITIVO", "Z-02", 1], ["CL-15486", "OUTDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "B", 13], ["CL-83434", "ROTARY COMPRESSOR 12000 BTU", "STOCK POSITIVO", "J", 19], ["CL-18484", "LOUVER STEPPER MOTOR 12V", "STOCK POSITIVO", "I", 11], ["CL-19012", "INDOOR FAN MOTOR 20W", "STOCK MINIMO", "H", 3], ["CL-22021", "REFRIGERANT GAS R410A 5KG", "STOCK POSITIVO", "A", 2], ["CL-76005", "REFRIGERANT GAS R32 3KG", "STOCK POSITIVO", "OUTROS", 8], ["CL-55812", "FAN BLADE 450MM", "STOCK NEGATIVO", "D", 4], ["CL-78578", "TEMPERATURE SENSOR NTC 10K", "STOCK MINIMO", "E", 18], ["CL-16765", "PIPE INSULATION 13MM", "STOCK MINIMO", "C", 8], ["CL-50397", "REFRIGERANT GAS R32 3KG", "STOCK POSITIVO", "F", 15], ["CL-27251", "REFRIGERANT GAS R410A 5KG", "STOCK NEGATIVO", "C", 8], ["CL-23034", "INTERCONNECT CABLE 4x1.5", "STOCK POSITIVO", "J", 7], ["CL-95150", "INTERCONNECT CABLE 5x2.5", "STOCK POSITIVO", "Z-04", 7], ["CL-91978", "ELECTRONIC EXPANSION VALVE", "STOCK POSITIVO", "C", 2], ["CL-74202", "WALL BRACKET 550MM", "STOCK POSITIVO", "I", 15], ["CL-54580", "INDOOR FAN MOTOR 20W", "STOCK POSITIVO", "J", 15], ["CL-21265", "ROTARY COMPRESSOR 9000 BTU", "STOCK POSITIVO", "Z-01", 9], ["CL-43175", "TEMPERATURE SENSOR NTC 20K", "STOCK MINIMO", "D", 4], ["CL-99508", "OUTDOOR UNIT CIRCUIT BOARD", "STOCK NEGATIVO", "B", 1], ["CL-66560", "TEMPERATURE SENSOR NTC 20K", "STOCK NEGATIVO", "G", 7], ["CL-99087", "SELF-TAPPING SCREW 4.2x16", "STOCK POSITIVO", "E", 4], ["CL-17952", "INDOOR FAN MOTOR 20W", "STOCK POSITIVO", "J", 15], ["CL-33900", "OUTDOOR FAN MOTOR 40W", "STOCK POSITIVO", "Z-04", 9], ["CL-70158", "COPPER PIPE 3/8", "STOCK POSITIVO", "H", 9], ["CL-70411", "CHARGING PORT 1/4 SAE", "STOCK POSITIVO", "Z-01", 9], ["CL-46331", "TEMPERATURE SENSOR NTC 5K", "STOCK POSITIVO", "H", 17], ["CL-65642", "ROTARY COMPRESSOR 9000 BTU", "STOCK POSITIVO", "D", 19], ["CL-46127", "CERAMIC FUSE 5A", "STOCK POSITIVO", "J", 3], ["CL-77847", "FAN BLADE 450MM", "STOCK POSITIVO", "A", 9], ["CL-49577", "COPPER PIPE 1/2", "STOCK POSITIVO", "G", 11], ["CL-64660", "RELAY 12V", "STOCK MINIMO", "OUTROS", 3], ["CL-36661", "4-WAY VALVE COIL 230V", "STOCK POSITIVO", "H", 3], ["CL-43008", "START CAPACITOR 35UF", "STOCK POSITIVO", "J", 11], ["CL-72733", "FAN BLADE 400MM", "STOCK MINIMO", "Z-01", 4], ["CL-49520", "INTERCONNECT CABLE 5x2.5", "STOCK NEGATIVO", "F", 8], ["CL-97087", "LOUVER SYNCHRONOUS MOTOR", "STOCK POSITIVO", "E", 10], ["CL-35704", "CHARGING PORT 5/16 SAE", "STOCK MINIMO", "D", 2], ["CL-74132", "DISPLAY CIRCUIT BOARD", "STOCK POSITIVO", "B", 17], ["CL-28554", "START CAPACITOR 45UF", "STOCK POSITIVO", "I", 2], ["CL-35219", "CONDENSATE PUMP TRUNKING", "STOCK POSITIVO", "OUTROS", 2], ["CL-48411", "THERMOSTATIC EXPANSION VALVE", "STOCK POSITIVO", "E", 15], ["CL-83049", "CONDENSATE PUMP MINI", "STOCK POSITIVO", "Z-02", 2], ["CL-62175", "OUTDOOR FAN MOTOR 60W", "STOCK POSITIVO", "Z-04", 1], ["CL-45248", "REMOTE CONTROL MODEL K1", "STOCK MINIMO", "E", 3], ["CL-21073", "ELECTRONIC EXPANSION VALVE", "STOCK POSITIVO", "I", 10], ["CL-78467", "WALL BRACKET 550MM", "STOCK NEGATIVO", "Z-04", 2], ["CL-60296", "CHARGING PORT 1/4 SAE", "STOCK POSITIVO", "D", 10], ["CL-54833", "ROTARY COMPRESSOR 18000 BTU", "STOCK POSITIVO", "A", 3], ["CL-47959", "ROTARY COMPRESSOR 12000 BTU", "STOCK POSITIVO", "J", 10], ["CL-78838", "ROTARY COMPRESSOR 18000 BTU", "STOCK POSITIVO", "H", 10], ["CL-56744", "CERAMIC FUSE 3.15A", "STOCK POSITIVO", "G", 3], ["CL-36898", "RELAY 12V", "STOCK POSITIVO", "D", 8], ["CL-13389", "REFRIGERANT GAS R410A 5KG", "STOCK MINIMO", "B", 7], ["CL-66105", "PIPE INSULATION 13MM", "STOCK POSITIVO", "E", 4], ["CL-73417", "FAN BLADE 400MM", "STOCK POSITIVO", "Z-03", 5], ["CL-62473", "REFRIGERANT GAS R410A 5KG", "STOCK POSITIVO", "Z-04", 6], ["CL-42040", "THERMOSTATIC EXPANSION VALVE", "STOCK POSITIVO", "D", 12], ["CL-32382", "CONDENSATE PUMP MINI", "STOCK POSITIVO", "E", 9], ["CL-80149", "DISPLAY CIRCUIT BOARD", "STOCK POSITIVO", "H", 9], ["CL-20154", "COPPER PIPE 1/4", "STOCK POSITIVO", "E", 20], ["CL-61571", "RELAY 12V", "STOCK POSITIVO", "OUTROS", 3], ["CL-93419", "REFRIGERANT GAS R410A 5KG", "STOCK POSITIVO", "F", 17], ["CL-26981", "UNIVERSAL REMOTE CONTROL", "STOCK POSITIVO", "E", 13], ["CL-80984", "FAN BLADE 400MM", "STOCK POSITIVO", "D", 20], ["CL-34000", "START CAPACITOR 45UF", "STOCK POSITIVO", "C", 6], ["CL-17812", "ROTARY COMPRESSOR 12000 BTU", "STOCK POSITIVO", "I", 14], ["CL-88707", "ADJUSTABLE LOUVER GREY", "STOCK NEGATIVO", "B", 12], ["CL-29772", "ROTARY COMPRESSOR 9000 BTU", "STOCK POSITIVO", "OUTROS", 2], ["CL-85796", "ADJUSTABLE LOUVER WHITE", "STOCK POSITIVO", "Z-03", 4], ["CL-15663", "FINE AIR FILTER", "STOCK POSITIVO", "B", 6], ["CL-35300", "CERAMIC FUSE 3.15A", "STOCK POSITIVO", "H", 1], ["CL-44194", "INTERCONNECT CABLE 5x2.5", "STOCK POSITIVO", "A", 18], ["CL-34315", "RELAY 230V", "STOCK POSITIVO", "H", 2], ["CL-11513", "REMOTE CONTROL MODEL K1", "STOCK POSITIVO", "E", 20], ["CL-36553", "TEMPERATURE SENSOR NTC 10K", "STOCK MINIMO", "Z-01", 7], ["CL-95566", "CONDENSATE PUMP MINI", "STOCK POSITIVO", "E", 16], ["CL-15701", "CHARGING PORT 5/16 SAE", "STOCK NEGATIVO", "A", 20], ["CL-29577", "UNIVERSAL REMOTE CONTROL", "STOCK POSITIVO", "H", 11], ["CL-89817", "ROTARY COMPRESSOR 18000 BTU", "STOCK NEGATIVO", "Z-04", 3], ["CL-15290", "ADJUSTABLE LOUVER GREY", "STOCK MINIMO", "A", 7], ["CL-70963", "RELAY 12V", "STOCK POSITIVO", "E", 4], ["CL-60926", "START CAPACITOR 2.5UF", "STOCK POSITIVO", "H", 6], ["CL-99434", "TEMPERATURE SENSOR NTC 5K", "STOCK POSITIVO", "B", 18], ["CL-77703", "COPPER PIPE 1/4", "STOCK POSITIVO", "B", 18], ["CL-20561", "INDOOR FAN MOTOR 35W", "STOCK POSITIVO", "E", 5], ["CL-88567", "4-WAY VALVE COIL 230V", "STOCK POSITIVO", "A", 11], ["CL-12416", "ACTIVATED CARBON AIR FILTER", "STOCK POSITIVO", "D", 17], ["CL-10474", "THERMOSTATIC EXPANSION VALVE", "STOCK POSITIVO", "I", 11], ["CL-58064", "FAN BLADE 400MM", "STOCK MINIMO", "D", 18], ["CL-26772", "INTERCONNECT CABLE 4x1.5", "STOCK POSITIVO", "G", 4], ["CL-33980", "THERMOSTATIC EXPANSION VALVE", "STOCK POSITIVO", "H", 9], ["CL-28856", "INDOOR UNIT CIRCUIT BOARD", "STOCK POSITIVO", "Z-01", 5]];
 
 let inventory = [];
 
@@ -1269,7 +1269,7 @@ async function seedIfEmpty(){
   try {
     const snap = await getDocs(pecasCol);
     if(!snap.empty) return;
-    toast('Carregando base inicial no banco de dados...');
+    toast('Loading initial data into the database...');
     const CHUNK = 450;
     for(let i=0; i<RAW_DATA.length; i+=CHUNK){
       const batch = writeBatch(db);
@@ -1279,10 +1279,10 @@ async function seedIfEmpty(){
       });
       await batch.commit();
     }
-    toast('Base inicial carregada.');
+    toast('Initial data loaded.');
   } catch(err){
     console.error('Erro ao carregar base inicial:', err);
-    toast('Erro ao carregar base inicial no banco.');
+    toast('Error loading initial data into the database.');
   }
 }
 
@@ -1299,7 +1299,7 @@ async function fixMissingLocations(){
       });
       await batch.commit();
     }
-    toast(`${semLocal.length} peça(s) marcada(s) como "Sem localização".`);
+    toast(`${semLocal.length} part(s) marked as "No location".`);
   } catch(err){
     console.error('Erro ao corrigir peças sem localização:', err);
   }
@@ -1319,7 +1319,7 @@ onSnapshot(pecasCol, (snapshot) => {
   }
 }, (err) => {
   console.error('Erro ao sincronizar com o Firestore:', err);
-  toast('Erro de conexão com o banco de dados.');
+  toast('Database connection error.');
 });
 
 onSnapshot(sapStatusDoc, (snap) => {
@@ -1336,9 +1336,9 @@ function norm(s){ return (s||"").toString().trim().toUpperCase(); }
 
 function estoqueBadge(estoque){
   const e = norm(estoque);
-  if(e === "STOCK POSITIVO") return {cls:"badge-green", label:"Stock Positivo"};
-  if(e === "STOCK NEGATIVO") return {cls:"badge-red", label:"Stock Negativo"};
-  if(e === "STOCK MINIMO") return {cls:"badge-orange", label:"Stock Mínimo"};
+  if(e === "STOCK POSITIVO") return {cls:"badge-green", label:"In stock"};
+  if(e === "STOCK NEGATIVO") return {cls:"badge-red", label:"Out of stock"};
+  if(e === "STOCK MINIMO") return {cls:"badge-orange", label:"Minimum stock"};
   return {cls:"badge-grey", label:e || "—"};
 }
 
@@ -1350,21 +1350,21 @@ function renderSapStatus(lastUpdateISO){
   if(!label || !banner) return;
 
   if(!lastUpdateISO){
-    label.textContent = 'Stock ainda não foi atualizado via SAP nesta base.';
+    label.textContent = 'Stock has not been updated from SAP yet.';
     banner.style.display = 'none';
     return;
   }
 
   const last = new Date(lastUpdateISO);
   const dias = Math.floor((Date.now() - last.getTime()) / (1000*60*60*24));
-  const dataFmt = last.toLocaleDateString('pt-PT');
-  const horaFmt = last.toLocaleTimeString('pt-PT', { hour:'2-digit', minute:'2-digit' });
-  const diasTxt = dias <= 0 ? 'hoje' : (dias === 1 ? 'há 1 dia' : `há ${dias} dias`);
-  label.textContent = `Última atualização via SAP: ${dataFmt} às ${horaFmt} (${diasTxt})`;
+  const dataFmt = last.toLocaleDateString('en-GB');
+  const horaFmt = last.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  const diasTxt = dias <= 0 ? 'today' : (dias === 1 ? '1 day ago' : `${dias} days ago`);
+  label.textContent = `Last SAP update: ${dataFmt} at ${horaFmt} (${diasTxt})`;
 
   if(dias >= SAP_ALERT_DAYS){
     banner.style.display = 'flex';
-    banner.innerHTML = `⚠️ Já se passaram ${dias} dias desde a última atualização de stock via SAP. Considere importar um relatório novo.`;
+    banner.innerHTML = `⚠️ It has been ${dias} days since the last stock update from SAP. Consider importing a new report.`;
   } else {
     banner.style.display = 'none';
   }
@@ -1383,11 +1383,11 @@ function renderStatsBar(){
     if(!rn || rn === NO_LOCATION) semLocal++;
   });
   el.innerHTML = `
-    <div class="stat-chip total" data-filter="TOTAL"><div class="stat-num">${inventory.length}</div><div class="stat-label">Total cadastrado</div></div>
-    <div class="stat-chip positivo" data-filter="STOCK POSITIVO"><div class="stat-num">${pos}</div><div class="stat-label">Stock Positivo</div></div>
-    <div class="stat-chip minimo" data-filter="STOCK MINIMO"><div class="stat-num">${min}</div><div class="stat-label">Stock Mínimo</div></div>
-    <div class="stat-chip negativo" data-filter="STOCK NEGATIVO"><div class="stat-num">${neg}</div><div class="stat-label">Stock Negativo</div></div>
-    <div class="stat-chip sem-local" data-filter="SEM_LOCAL"><div class="stat-num">${semLocal}</div><div class="stat-label">Sem localização</div></div>
+    <div class="stat-chip total" data-filter="TOTAL"><div class="stat-num">${inventory.length}</div><div class="stat-label">Total parts</div></div>
+    <div class="stat-chip positivo" data-filter="STOCK POSITIVO"><div class="stat-num">${pos}</div><div class="stat-label">In stock</div></div>
+    <div class="stat-chip minimo" data-filter="STOCK MINIMO"><div class="stat-num">${min}</div><div class="stat-label">Minimum stock</div></div>
+    <div class="stat-chip negativo" data-filter="STOCK NEGATIVO"><div class="stat-num">${neg}</div><div class="stat-label">Out of stock</div></div>
+    <div class="stat-chip sem-local" data-filter="SEM_LOCAL"><div class="stat-num">${semLocal}</div><div class="stat-label">No location</div></div>
   `;
 }
 
@@ -1493,7 +1493,7 @@ function highlightLocations(matches){
       if(chip){
         chip.classList.add('hit');
         const lvl = chip.querySelector('[data-role="level"]');
-        if(lvl) lvl.textContent = m.nivel ? `Nível ${m.nivel}` : '';
+        if(lvl) lvl.textContent = m.nivel ? `Level ${m.nivel}` : '';
       }
       return;
     }
@@ -1528,18 +1528,18 @@ function renderInfo(matches, queryRaw){
 
   if(!queryRaw){
     badge.className = 'badge badge-grey'; badge.textContent = '—';
-    desc.textContent = 'Digite um código acima para localizar uma peça no estoque.';
+    desc.textContent = 'Type a code above to find a part in the warehouse.';
     codigoEl.textContent = '—'; rackEl.textContent = '—'; nivelEl.textContent = '—';
-    callout.className = 'location-callout'; callout.textContent = 'Aguardando busca';
+    callout.className = 'location-callout'; callout.textContent = 'Waiting for a search';
     clearHighlights();
     return;
   }
 
   if(matches.length === 0){
-    badge.className = 'badge badge-grey'; badge.textContent = 'Não encontrado';
-    desc.textContent = 'CÓDIGO NÃO ENCONTRADO';
+    badge.className = 'badge badge-grey'; badge.textContent = 'Not found';
+    desc.textContent = 'CODE NOT FOUND';
     codigoEl.textContent = '-'; rackEl.textContent = '-'; nivelEl.textContent = '-';
-    callout.className = 'location-callout'; callout.textContent = 'CÓDIGO NÃO ENCONTRADO';
+    callout.className = 'location-callout'; callout.textContent = 'CODE NOT FOUND';
     clearHighlights();
     return;
   }
@@ -1552,7 +1552,7 @@ function renderInfo(matches, queryRaw){
 
   const rackNorm = norm(first.rack);
   if(!rackNorm || rackNorm === NO_LOCATION){
-    rackEl.textContent = 'Sem localização';
+    rackEl.textContent = 'No location';
     nivelEl.textContent = '—';
   } else if(isSpecialRack(rackNorm)){
     const special = SPECIAL_LOCATIONS.find(s=>s.code===rackNorm);
@@ -1566,28 +1566,28 @@ function renderInfo(matches, queryRaw){
   if(matches.length === 1){
     callout.className = 'location-callout hit';
     if(!rackNorm || rackNorm === NO_LOCATION){
-      callout.textContent = 'LOCALIZAÇÃO AINDA NÃO DEFINIDA';
+      callout.textContent = 'LOCATION NOT SET YET';
     } else if(isSpecialRack(rackNorm)){
       const special = SPECIAL_LOCATIONS.find(s=>s.code===rackNorm);
       const nome = special ? special.name.toUpperCase() : rackNorm;
-      callout.textContent = first.nivel ? `${nome}  •  NÍVEL ${first.nivel}` : nome;
+      callout.textContent = first.nivel ? `${nome}  •  LEVEL ${first.nivel}` : nome;
     } else {
-      callout.textContent = `RACK ${rackNorm}  •  NÍVEL ${first.nivel || '-'}`;
+      callout.textContent = `RACK ${rackNorm}  •  LEVEL ${first.nivel || '-'}`;
     }
   } else {
     callout.className = 'location-callout hit';
-    callout.textContent = `${matches.length} LOCALIZAÇÕES ENCONTRADAS`;
+    callout.textContent = `${matches.length} LOCATIONS FOUND`;
     multiList.innerHTML = matches.map(m=>{
       const rn = norm(m.rack);
       if(!rn || rn === NO_LOCATION){
-        return `<div class="multi-loc-item">${m.codigo} — Sem localização</div>`;
+        return `<div class="multi-loc-item">${m.codigo} — No location</div>`;
       }
       if(isSpecialRack(rn)){
         const special = SPECIAL_LOCATIONS.find(s=>s.code===rn);
         const nome = special ? special.name : rn;
-        return `<div class="multi-loc-item">${m.codigo} — ${nome}${m.nivel ? ' · Nível ' + m.nivel : ''}</div>`;
+        return `<div class="multi-loc-item">${m.codigo} — ${nome}${m.nivel ? ' · Level ' + m.nivel : ''}</div>`;
       }
-      return `<div class="multi-loc-item">${m.codigo} — RACK ${rn} · NÍVEL ${m.nivel || '-'}</div>`;
+      return `<div class="multi-loc-item">${m.codigo} — RACK ${rn} · LEVEL ${m.nivel || '-'}</div>`;
     }).join('');
   }
 
@@ -1658,7 +1658,7 @@ document.getElementById('special-grid').addEventListener('click', (e)=>{
   document.getElementById('cad-filter-estoque').value = '';
   cadPage = 1;
   renderCadTable();
-  toast('Mostrando peças em ' + code);
+  toast('Showing parts in ' + code);
 });
 
 /* ---------------- CADASTRO view ---------------- */
@@ -1680,15 +1680,15 @@ function getDuplicateCodigos(){
 function populateRackFilterOptions(){
   const sel = document.getElementById('cad-filter-rack');
   const opts = [...RACK_LETTERS, ...SPECIAL_LOCATIONS.map(s=>s.code), NO_LOCATION];
-  sel.innerHTML = '<option value="">Todos os racks</option>' + opts.map(r=>{
-    const label = r === NO_LOCATION ? 'Sem localização' : r;
+  sel.innerHTML = '<option value="">All racks</option>' + opts.map(r=>{
+    const label = r === NO_LOCATION ? 'No location' : r;
     return `<option value="${r}">${label}</option>`;
   }).join('');
 
   const fRack = document.getElementById('f-rack');
   fRack.innerHTML = opts.map(r=>{
     const special = SPECIAL_LOCATIONS.find(s=>s.code===r);
-    const label = r === NO_LOCATION ? 'Sem localização' : (special ? r + ' — ' + special.name : r);
+    const label = r === NO_LOCATION ? 'No location' : (special ? r + ' — ' + special.name : r);
     return `<option value="${r}">${label}</option>`;
   }).join('');
 }
@@ -1707,14 +1707,14 @@ function getCadFiltered(){
     return true;
   });
   if(filtroDuplicados){
-    result = result.slice().sort((a,b)=> norm(a.codigo).localeCompare(norm(b.codigo), 'pt'));
+    result = result.slice().sort((a,b)=> norm(a.codigo).localeCompare(norm(b.codigo), 'en'));
   }
   return result;
 }
 
 function locationLabel(it){
   const rn = norm(it.rack);
-  if(!rn || rn === NO_LOCATION) return 'Sem localização';
+  if(!rn || rn === NO_LOCATION) return 'No location';
   const special = SPECIAL_LOCATIONS.find(s=>s.code===rn);
   if(special) return it.nivel ? `${special.code} / ${it.nivel}` : special.code;
   return `${rn} / ${it.nivel || '-'}`;
@@ -1727,11 +1727,11 @@ function renderCadTable(){
   const start = (cadPage-1)*PAGE_SIZE;
   const pageItems = filtered.slice(start, start+PAGE_SIZE);
 
-  document.getElementById('cad-stats').innerHTML = `<b>${filtered.length}</b> peça(s) encontrada(s) de <b>${inventory.length}</b> cadastradas.`;
+  document.getElementById('cad-stats').innerHTML = `<b>${filtered.length}</b> part(s) found out of <b>${inventory.length}</b> registered.`;
 
   const tbody = document.getElementById('cad-tbody');
   if(pageItems.length === 0){
-    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">Nenhuma peça encontrada com esses filtros.</div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">No parts match these filters.</div></td></tr>`;
   } else {
     tbody.innerHTML = pageItems.map(it=>{
       const b = estoqueBadge(it.estoque);
@@ -1742,8 +1742,8 @@ function renderCadTable(){
         <td class="cad-loc">${locationLabel(it)}</td>
         <td>
           <div class="cad-actions">
-            <button class="icon-btn" data-action="edit" data-id="${it.id}" title="Editar">✎</button>
-            <button class="icon-btn danger" data-action="delete" data-id="${it.id}" title="Excluir">✕</button>
+            <button class="icon-btn" data-action="edit" data-id="${it.id}" title="Edit">✎</button>
+            <button class="icon-btn danger" data-action="delete" data-id="${it.id}" title="Delete">✕</button>
           </div>
         </td>
       </tr>`;
@@ -1752,10 +1752,10 @@ function renderCadTable(){
 
   const pag = document.getElementById('cad-pagination');
   pag.innerHTML = `
-    <span>Página ${cadPage} de ${totalPages}</span>
+    <span>Page ${cadPage} of ${totalPages}</span>
     <div class="pg-btns">
-      <button id="pg-prev" ${cadPage<=1?'disabled':''}>&larr; Anterior</button>
-      <button id="pg-next" ${cadPage>=totalPages?'disabled':''}>Próxima &rarr;</button>
+      <button id="pg-prev" ${cadPage<=1?'disabled':''}>&larr; Previous</button>
+      <button id="pg-next" ${cadPage>=totalPages?'disabled':''}>Next &rarr;</button>
     </div>`;
   document.getElementById('pg-prev').addEventListener('click', ()=>{ cadPage--; renderCadTable(); });
   document.getElementById('pg-next').addEventListener('click', ()=>{ cadPage++; renderCadTable(); });
@@ -1802,7 +1802,7 @@ function checkPin(){
       const val = input.value.trim();
       cleanup();
       if(val !== EDIT_PIN){
-        toast('PIN incorreto.');
+        toast('Wrong PIN.');
         resolve(false);
       } else {
         resolve(true);
@@ -1843,13 +1843,13 @@ document.getElementById('cad-tbody').addEventListener('click', async (e)=>{
 async function deleteItem(id){
   const item = inventory.find(i=>i.id===id);
   if(!item) return;
-  if(!confirm(`Excluir a peça "${item.codigo}"?`)) return;
+  if(!confirm(`Delete part "${item.codigo}"?`)) return;
   try {
     await deleteDoc(doc(db, 'pecas', id));
-    toast('Peça excluída.');
+    toast('Part deleted.');
   } catch(err){
     console.error('Erro ao excluir peça:', err);
-    toast('Erro ao excluir. Tente novamente.');
+    toast('Could not delete. Please try again.');
   }
 }
 
@@ -1862,14 +1862,14 @@ function openModal(id){
 
   if(editingId !== null){
     const item = inventory.find(i=>i.id===editingId);
-    document.getElementById('modal-title').textContent = 'Editar peça';
+    document.getElementById('modal-title').textContent = 'Edit part';
     document.getElementById('f-codigo').value = item.codigo;
     document.getElementById('f-desc').value = item.desc;
     document.getElementById('f-estoque').value = item.estoque || 'STOCK POSITIVO';
     document.getElementById('f-rack').value = norm(item.rack) || 'A';
     document.getElementById('f-nivel').value = item.nivel || '';
   } else {
-    document.getElementById('modal-title').textContent = 'Nova peça';
+    document.getElementById('modal-title').textContent = 'New part';
     document.getElementById('f-rack').value = 'A';
   }
   overlay.classList.add('show');
@@ -1910,15 +1910,15 @@ document.getElementById('item-form').addEventListener('submit', async (e)=>{
   try {
     if(editingId !== null){
       await updateDoc(doc(db, 'pecas', editingId), data);
-      toast('Peça atualizada.');
+      toast('Part updated.');
     } else {
       await addDoc(pecasCol, data);
-      toast('Peça cadastrada.');
+      toast('Part added.');
     }
     closeModal();
   } catch(err){
     console.error('Erro ao salvar peça:', err);
-    toast('Erro ao salvar. Tente novamente.');
+    toast('Could not save. Please try again.');
   } finally {
     saveBtn.disabled = false;
   }
@@ -1939,7 +1939,7 @@ document.getElementById('export-csv-btn').addEventListener('click', ()=>{
   downloadBlob(header+rows, 'estoque_atualizado.csv', 'text/csv');
 });
 
-/* ---------------- importação do relatório SAP ---------------- */
+/* ---------------- SAP report import ---------------- */
 function statusFromQuantidade(qtd){
   if(qtd >= 2) return 'STOCK POSITIVO';
   if(qtd === 1) return 'STOCK MINIMO';
@@ -1947,20 +1947,20 @@ function statusFromQuantidade(qtd){
 }
 
 function parseSapSheet(rows){
-  // Procura a linha de cabeçalho (tem uma célula normalizada "CODIGO")
+  // Find the header row (a cell normalized to "CODIGO" or "CODE")
   let headerRow = -1, colCodigo = -1, colDesc = -1, colQtd = -1;
   for(let r=0; r<rows.length; r++){
     const row = rows[r] || [];
-    const idxCodigo = row.findIndex(v => norm(v) === 'CODIGO');
+    const idxCodigo = row.findIndex(v => norm(v) === 'CODIGO' || norm(v) === 'CODE');
     if(idxCodigo !== -1){
       headerRow = r;
       colCodigo = idxCodigo;
       colDesc = row.findIndex(v => norm(v).startsWith('DESCRI'));
-      colQtd = row.findIndex(v => norm(v).startsWith('QUANTID'));
+      colQtd = row.findIndex(v => norm(v).startsWith('QUANTI'));
       break;
     }
   }
-  if(headerRow === -1) throw new Error('Não encontrei a coluna "codigo" no arquivo.');
+  if(headerRow === -1) throw new Error('Could not find the "code" column in the file.');
 
   const sapMap = new Map(); // codigo normalizado -> {codigo, desc, qtd}
   for(let r=headerRow+1; r<rows.length; r++){
@@ -2044,33 +2044,33 @@ document.getElementById('import-sap-input').addEventListener('change', async (e)
   const file = e.target.files[0];
   e.target.value = '';
   if(!file) return;
-  toast('Lendo relatório SAP...');
+  toast('Reading SAP report...');
   try{
     const buffer = await file.arrayBuffer();
     const wb = XLSX.read(buffer, { type: 'array' });
     const sheet = wb.Sheets[wb.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
     const sapMap = parseSapSheet(rows);
-    if(sapMap.size === 0){ toast('Nenhum código encontrado no arquivo.'); return; }
-    toast(`Atualizando stock de ${sapMap.size} códigos...`);
+    if(sapMap.size === 0){ toast('No codes found in the file.'); return; }
+    toast(`Updating stock for ${sapMap.size} codes...`);
     const resultado = await aplicarRelatorioSAP(sapMap);
-    toast(`Pronto: ${resultado.atualizadas} atualizadas, ${resultado.novas} novas cadastradas.`);
+    toast(`Done: ${resultado.atualizadas} updated, ${resultado.novas} new parts added.`);
     try{
       await setDoc(sapStatusDoc, { lastUpdate: new Date().toISOString() });
     }catch(dateErr){
       console.error('Erro ao gravar data da última atualização do SAP:', dateErr);
-      toast('Stock atualizado, mas não consegui gravar a data. Confira as regras do Firestore.');
+      toast('Stock updated, but the date could not be saved. Check the Firestore rules.');
     }
   }catch(err){
     console.error('Erro ao importar relatório SAP:', err);
-    toast('Erro ao importar relatório SAP. Confira o arquivo.');
+    toast('Error importing the SAP report. Check the file.');
   }
 });
 
-/* ---------------- aprovisionamento de técnicos ---------------- */
+/* ---------------- technician restocking ---------------- */
 const LOGO_DATA_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjZTgyNjFiIi8+CjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjQxIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjwvZz4KPGcgZmlsbD0iI2U4MjYxYiI+PHJlY3QgeD0iMTMiIHk9IjI1IiB3aWR0aD0iMzgiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjEzIiB5PSIzNiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMiLz48L2c+CjxyZWN0IHg9IjI5IiB5PSIyOCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI2Y1YjQwMCIvPjwvc3ZnPg==";
 
-const TECNICOS_SEED = [{"codigo": "T01", "nome": "RUI ALMEIDA (DEMO)", "dia": "Terça", "matricula": "DM-01-XX"}, {"codigo": "T02", "nome": "SARA LOPES (DEMO)", "dia": "Quarta", "matricula": "DM-02-XX"}, {"codigo": "T03", "nome": "MIGUEL TORRES (DEMO)", "dia": "Quinta", "matricula": "DM-03-XX"}, {"codigo": "T04", "nome": "INÊS FARIA (DEMO)", "dia": "Sexta", "matricula": "DM-04-XX"}, {"codigo": "T05", "nome": "HUGO PIRES (DEMO)", "dia": "Segunda", "matricula": "DM-05-XX"}, {"codigo": "T06", "nome": "CARLA MOTA (DEMO)", "dia": "Terça", "matricula": "DM-06-XX"}, {"codigo": "T07", "nome": "DIOGO NEVES (DEMO)", "dia": "Quarta", "matricula": "DM-07-XX"}, {"codigo": "T08", "nome": "PAULO REIS (DEMO)", "dia": "Quinta", "matricula": "DM-08-XX"}];
+const TECNICOS_SEED = [{"codigo": "T01", "nome": "RUI ALMEIDA (DEMO)", "dia": "Tuesday", "matricula": "DM-01-XX"}, {"codigo": "T02", "nome": "SARA LOPES (DEMO)", "dia": "Wednesday", "matricula": "DM-02-XX"}, {"codigo": "T03", "nome": "MIGUEL TORRES (DEMO)", "dia": "Thursday", "matricula": "DM-03-XX"}, {"codigo": "T04", "nome": "INES FARIA (DEMO)", "dia": "Friday", "matricula": "DM-04-XX"}, {"codigo": "T05", "nome": "HUGO PIRES (DEMO)", "dia": "Monday", "matricula": "DM-05-XX"}, {"codigo": "T06", "nome": "CARLA MOTA (DEMO)", "dia": "Tuesday", "matricula": "DM-06-XX"}, {"codigo": "T07", "nome": "DIOGO NEVES (DEMO)", "dia": "Wednesday", "matricula": "DM-07-XX"}, {"codigo": "T08", "nome": "PAULO REIS (DEMO)", "dia": "Thursday", "matricula": "DM-08-XX"}];
 const tecnicosCol = collection(db, 'tecnicos');
 let TECNICOS = [];
 
@@ -2103,17 +2103,17 @@ onSnapshot(tecnicosCol, (snapshot) => {
 seedTecnicosIfEmpty();
 
 let aprovGroups = new Map(); // codigoTecnico -> {codigo,nome,dia,items:[]}
-let lastParsedAprov = null; // últimas linhas importadas do relatório, para recalcular ao vivo
+let lastParsedAprov = null; // last rows imported from the report, to recalculate live
 
 function parseAprovSheet(rows){
   const header = (rows[0] || []).map(h => norm(h));
   const idx = (test) => header.findIndex(test);
-  const colTecnico = idx(h => h.includes('DEPÓSITO') || h.includes('DEPOSITO'));
+  const colTecnico = idx(h => h.includes('DEPÓSITO') || h.includes('DEPOSITO') || h.includes('DEPOT'));
   const colSku = idx(h => h === 'SKU');
   const colDesc = idx(h => h.startsWith('DESCRI'));
-  const colPedido = idx(h => h.startsWith('ABASTECIMENTO') && !h.startsWith('OBS'));
+  const colPedido = idx(h => (h.startsWith('ABASTECIMENTO') || h.startsWith('RESTOCK')) && !h.startsWith('OBS'));
   if(colTecnico === -1 || colSku === -1 || colPedido === -1){
-    throw new Error('Não encontrei as colunas de Depósito/SKU/Abastecimento no arquivo.');
+    throw new Error('Could not find the Depot/SKU/Restock columns in the file.');
   }
   const out = [];
   for(let r=1; r<rows.length; r++){
@@ -2166,7 +2166,7 @@ function buildAprovGroups(parsedRows){
   });
 
   groups.forEach(g=>{
-    g.items.sort((a,b)=> (a.localizacao||'zzz').localeCompare(b.localizacao||'zzz', 'pt'));
+    g.items.sort((a,b)=> (a.localizacao||'zzz').localeCompare(b.localizacao||'zzz', 'en'));
   });
 
   return groups;
@@ -2176,7 +2176,7 @@ function populateAprovFilter(){
   const sel = document.getElementById('aprov-filter-tecnico');
   const atual = sel.value;
   const list = [...aprovGroups.values()].sort((a,b)=>a.codigo.localeCompare(b.codigo));
-  sel.innerHTML = '<option value="">Todos os técnicos</option>' +
+  sel.innerHTML = '<option value="">All technicians</option>' +
     list.map(g=>`<option value="${g.codigo}">${g.codigo} — ${g.nome}${g.matricula ? ' (' + g.matricula + ')' : ''}</option>`).join('');
   if(atual && [...sel.options].some(o=>o.value===atual)) sel.value = atual;
 }
@@ -2201,13 +2201,13 @@ function renderAprovGroups(){
     semLocalEl.style.display = 'block';
     semLocalEl.innerHTML = `
       <h3 style="font-family:var(--cond); font-size:18px; margin:0 0 8px; color:var(--red-deep);">
-        ⚠ Sem localização no mapa (${semLocalItens.length})
+        ⚠ No location on the map (${semLocalItens.length})
       </h3>
-      <p class="search-hint" style="margin:0 0 10px;">Essas peças precisam ser localizadas e cadastradas na aba Cadastro antes de conseguirmos indicar o rack/nível.</p>
+      <p class="search-hint" style="margin:0 0 10px;">These parts need to be located and registered in the Parts tab before we can show their rack/level.</p>
       <div class="table-wrap">
         <div style="overflow-x:auto;">
           <table class="cad-table">
-            <thead><tr><th>Código</th><th>Descrição</th><th>Qtd.</th><th>Técnico</th></tr></thead>
+            <thead><tr><th>Code</th><th>Description</th><th>Qty</th><th>Technician</th></tr></thead>
             <tbody>
               ${semLocalItens.map(it=>`
                 <tr>
@@ -2228,14 +2228,14 @@ function renderAprovGroups(){
     <div style="margin-bottom:22px;">
       <h3 style="font-family:var(--cond); font-size:18px; margin:0 0 8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span>${g.codigo} — ${g.nome}</span>
-        <span class="dia-badge">${g.dia || 'Sem dia definido'}</span>
+        <span class="dia-badge">${g.dia || 'No day set'}</span>
         ${g.matricula ? `<span class="matricula-badge">🚐 ${g.matricula}</span>` : ''}
       </h3>
       <div class="table-wrap">
         <div style="overflow-x:auto;">
           <table class="cad-table">
             <thead><tr>
-              <th>Código</th><th>Descrição</th><th>Qtd.</th><th>Localização</th>
+              <th>Code</th><th>Description</th><th>Qty</th><th>Location</th>
             </tr></thead>
             <tbody>
               ${g.items.map(it=>`
@@ -2243,7 +2243,7 @@ function renderAprovGroups(){
                   <td>${it.codigo}</td>
                   <td>${it.desc}</td>
                   <td>${it.qtd}</td>
-                  <td>${it.localizacao ? it.localizacao : '<em>Não encontrado no mapa</em>'}</td>
+                  <td>${it.localizacao ? it.localizacao : '<em>Not found on the map</em>'}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -2262,7 +2262,7 @@ document.getElementById('import-aprov-input').addEventListener('change', async (
   const file = e.target.files[0];
   e.target.value = '';
   if(!file) return;
-  document.getElementById('aprov-status').textContent = 'Lendo arquivo...';
+  document.getElementById('aprov-status').textContent = 'Reading file...';
   try{
     const buffer = await file.arrayBuffer();
     const wb = XLSX.read(buffer, { type: 'array' });
@@ -2270,7 +2270,7 @@ document.getElementById('import-aprov-input').addEventListener('change', async (
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
     const parsed = parseAprovSheet(rows);
     if(parsed.length === 0){
-      document.getElementById('aprov-status').textContent = 'Nenhuma linha com pedido > 0 encontrada no arquivo.';
+      document.getElementById('aprov-status').textContent = 'No rows with a restock quantity above 0 were found in the file.';
       return;
     }
     aprovGroups = buildAprovGroups(parsed);
@@ -2280,10 +2280,10 @@ document.getElementById('import-aprov-input').addEventListener('change', async (
     document.getElementById('aprov-results').style.display = 'block';
     const totalItens = parsed.length;
     document.getElementById('aprov-status').textContent =
-      `${file.name} — ${aprovGroups.size} técnico(s), ${totalItens} peça(s) a reabastecer.`;
+      `${file.name} — ${aprovGroups.size} technician(s), ${totalItens} part(s) to restock.`;
   }catch(err){
     console.error('Erro ao importar Export de reabastecimento:', err);
-    document.getElementById('aprov-status').textContent = 'Erro ao ler o arquivo. Confira o formato.';
+    document.getElementById('aprov-status').textContent = 'Error reading the file. Check the format.';
   }
 });
 
@@ -2295,9 +2295,9 @@ function buildPrintAprov(){
     .filter(g => !filtro || g.codigo === filtro)
     .sort((a,b)=>a.codigo.localeCompare(b.codigo));
 
-  if(list.length === 0){ toast('Nada para imprimir. Importe o arquivo primeiro.'); return; }
+  if(list.length === 0){ toast('Nothing to print. Import the file first.'); return; }
 
-  const dataHora = new Date().toLocaleString('pt-PT');
+  const dataHora = new Date().toLocaleString('en-GB');
 
   const html = list.map(g => `
     <div class="ap-tecnico">
@@ -2305,25 +2305,25 @@ function buildPrintAprov(){
         <div class="ap-head-left">
           <img src="${LOGO_DATA_URI}" alt="StockMap">
           <div>
-            <h1>Reabastecimento — ${g.codigo} · ${g.nome}</h1>
-            <p>StockMap · Demo · Dia de rota: ${g.dia || '-'}</p>
+            <h1>Restock — ${g.codigo} · ${g.nome}</h1>
+            <p>StockMap · Demo · Route day: ${g.dia || '-'}</p>
           </div>
         </div>
         <div class="ap-head-right">
           ${g.matricula ? `<div class="ap-matricula-print">🚐 ${g.matricula}</div>` : ''}
-          <p>Gerado em ${dataHora}</p>
+          <p>Generated on ${dataHora}</p>
         </div>
       </div>
-      <p class="ap-meta">${g.items.length} peça(s) a reabastecer.</p>
+      <p class="ap-meta">${g.items.length} part(s) to restock.</p>
       <table>
         <thead>
           <tr>
             <th class="ap-check">OK</th>
-            <th>Código</th>
-            <th>Descrição</th>
-            <th>Localização</th>
-            <th>Qtd.</th>
-            <th class="ap-check">Conf. Técnico</th>
+            <th>Code</th>
+            <th>Description</th>
+            <th>Location</th>
+            <th>Qty</th>
+            <th class="ap-check">Tech check</th>
           </tr>
         </thead>
         <tbody>
@@ -2332,7 +2332,7 @@ function buildPrintAprov(){
               <td class="ap-check"><span class="ap-box"></span></td>
               <td>${it.codigo}</td>
               <td>${it.desc}</td>
-              <td class="${it.localizacao ? '' : 'ap-not-found'}">${it.localizacao ? it.localizacao : 'Não encontrado no mapa'}</td>
+              <td class="${it.localizacao ? '' : 'ap-not-found'}">${it.localizacao ? it.localizacao : 'Not found on the map'}</td>
               <td>${it.qtd}</td>
               <td class="ap-check"><span class="ap-box"></span></td>
             </tr>
@@ -2348,32 +2348,32 @@ function buildPrintAprov(){
 
 document.getElementById('print-aprov-btn').addEventListener('click', buildPrintAprov);
 
-/* ---------------- configurações de técnicos ---------------- */
+/* ---------------- technician settings ---------------- */
 let editingTecnicoCodigo = null;
 
 function runTecnicoSearch(){
   const q = norm(document.getElementById('tecnico-search-input').value);
   const results = document.getElementById('tecnico-search-results');
   if(!q){
-    results.innerHTML = '<p class="search-hint">Digite o número do técnico (ex: T03) ou parte do nome.</p>';
+    results.innerHTML = '<p class="search-hint">Type the technician number (e.g. T03) or part of the name.</p>';
     return;
   }
   const matches = TECNICOS.filter(t => norm(t.codigo).includes(q) || norm(t.nome).includes(q))
     .sort((a,b)=>a.codigo.localeCompare(b.codigo));
   if(matches.length === 0){
-    results.innerHTML = `<p class="search-hint">Nenhum técnico encontrado para "${document.getElementById('tecnico-search-input').value}".</p>`;
+    results.innerHTML = `<p class="search-hint">No technician found for "${document.getElementById('tecnico-search-input').value}".</p>`;
     return;
   }
   results.innerHTML = matches.map(t=>`
     <div class="table-wrap" style="margin-bottom:10px;">
       <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; flex-wrap:wrap; gap:12px;">
         <div>
-          <div style="font-family:var(--cond); font-size:18px; font-weight:700;">${t.codigo} — ${t.nome || '(sem nome)'}</div>
-          <div class="search-hint" style="margin-top:4px;">Dia: ${t.dia || '-'} · Matrícula: ${t.matricula || '-'}</div>
+          <div style="font-family:var(--cond); font-size:18px; font-weight:700;">${t.codigo} — ${t.nome || '(no name)'}</div>
+          <div class="search-hint" style="margin-top:4px;">Day: ${t.dia || '-'} · Plate: ${t.matricula || '-'}</div>
         </div>
         <div style="white-space:nowrap;">
-          <button class="btn btn-ghost btn-sm" data-action="edit" data-codigo="${t.codigo}">✎ Editar</button>
-          <button class="btn btn-ghost btn-sm" data-action="delete" data-codigo="${t.codigo}" style="color:var(--red-deep);">✕ Excluir</button>
+          <button class="btn btn-ghost btn-sm" data-action="edit" data-codigo="${t.codigo}">✎ Edit</button>
+          <button class="btn btn-ghost btn-sm" data-action="delete" data-codigo="${t.codigo}" style="color:var(--red-deep);">✕ Delete</button>
         </div>
       </div>
     </div>
@@ -2394,14 +2394,14 @@ function openTecnicoModal(codigo){
 
   if(editingTecnicoCodigo !== null){
     const t = TECNICOS.find(x=>x.codigo===editingTecnicoCodigo);
-    document.getElementById('tecnico-modal-title').textContent = 'Editar técnico';
+    document.getElementById('tecnico-modal-title').textContent = 'Edit technician';
     codigoInput.value = t.codigo;
     codigoInput.disabled = true;
     document.getElementById('tf-nome').value = t.nome || '';
     document.getElementById('tf-dia').value = t.dia || '';
     document.getElementById('tf-matricula').value = t.matricula || '';
   } else {
-    document.getElementById('tecnico-modal-title').textContent = 'Novo técnico';
+    document.getElementById('tecnico-modal-title').textContent = 'New technician';
     codigoInput.disabled = false;
   }
   overlay.classList.add('show');
@@ -2438,14 +2438,14 @@ document.getElementById('tecnico-search-results').addEventListener('click', asyn
 async function deleteTecnico(codigo){
   const t = TECNICOS.find(x=>x.codigo===codigo);
   if(!t) return;
-  if(!confirm(`Excluir o técnico "${codigo} — ${t.nome}"?`)) return;
+  if(!confirm(`Delete technician "${codigo} — ${t.nome}"?`)) return;
   try{
     await deleteDoc(doc(db, 'tecnicos', codigo));
-    toast('Técnico excluído.');
+    toast('Technician deleted.');
     runTecnicoSearch();
   }catch(err){
     console.error('Erro ao excluir técnico:', err);
-    toast('Erro ao excluir. Tente novamente.');
+    toast('Could not delete. Please try again.');
   }
 }
 
@@ -2465,7 +2465,7 @@ document.getElementById('tecnico-form').addEventListener('submit', async (e)=>{
   if(!ok) return;
 
   if(editingTecnicoCodigo === null && TECNICOS.some(t=>t.codigo===codigo)){
-    toast('Já existe um técnico com esse código.');
+    toast('A technician with this code already exists.');
     return;
   }
 
@@ -2473,17 +2473,17 @@ document.getElementById('tecnico-form').addEventListener('submit', async (e)=>{
   saveBtn.disabled = true;
   try{
     await setDoc(doc(db, 'tecnicos', codigo), { codigo, nome, dia, matricula });
-    toast(editingTecnicoCodigo !== null ? 'Técnico atualizado.' : 'Técnico cadastrado.');
+    toast(editingTecnicoCodigo !== null ? 'Technician updated.' : 'Technician added.');
     closeTecnicoModal();
   }catch(err){
     console.error('Erro ao salvar técnico:', err);
-    toast('Erro ao salvar. Tente novamente.');
+    toast('Could not save. Please try again.');
   }finally{
     saveBtn.disabled = false;
   }
 });
 
-/* ---------------- relatório de impressão ---------------- */
+/* ---------------- print report ---------------- */
 function stockRowClass(estoque){
   const e = norm(estoque);
   if(e === 'STOCK NEGATIVO') return 'rp-stock-negativo';
@@ -2494,12 +2494,12 @@ function stockRowClass(estoque){
 function buildStatsPrintReport(items, label){
   const sorted = items.slice().sort((a,b)=>{
     const ra = norm(a.rack), rb = norm(b.rack);
-    if(ra !== rb) return ra.localeCompare(rb, 'pt');
+    if(ra !== rb) return ra.localeCompare(rb, 'en');
     const na = Number(a.nivel) || 0, nb = Number(b.nivel) || 0;
     if(na !== nb) return na - nb;
-    return norm(a.codigo).localeCompare(norm(b.codigo), 'pt');
+    return norm(a.codigo).localeCompare(norm(b.codigo), 'en');
   });
-  const dataHora = new Date().toLocaleString('pt-PT');
+  const dataHora = new Date().toLocaleString('en-GB');
   const rows = sorted.length ? sorted.map(it => {
     const b = estoqueBadge(it.estoque);
     return `<tr>
@@ -2508,7 +2508,7 @@ function buildStatsPrintReport(items, label){
       <td class="${stockRowClass(it.estoque)}">${b.label}</td>
       <td>${locationLabel(it)}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="4">Nenhuma peça nesta categoria.</td></tr>';
+  }).join('') : '<tr><td colspan="4">No parts in this category.</td></tr>';
 
   document.getElementById('print-report').innerHTML = `
     <div class="rp-head">
@@ -2520,13 +2520,13 @@ function buildStatsPrintReport(items, label){
         </div>
       </div>
       <div class="rp-head-right">
-        <p>Gerado em ${dataHora}</p>
+        <p>Generated on ${dataHora}</p>
       </div>
     </div>
-    <p class="rp-meta">${sorted.length} peça(s) nesta lista.</p>
+    <p class="rp-meta">${sorted.length} part(s) in this list.</p>
     <table>
       <thead>
-        <tr><th>Código</th><th>Descrição</th><th>Stock</th><th>Localização</th></tr>
+        <tr><th>Code</th><th>Description</th><th>Stock</th><th>Location</th></tr>
       </thead>
       <tbody>${rows}</tbody>
     </table>
@@ -2544,10 +2544,10 @@ document.getElementById('stats-bar').addEventListener('click', (e)=>{
   let items, label;
   if(filtro === 'TOTAL'){
     items = inventory;
-    label = 'Total Cadastrado';
+    label = 'Total parts';
   } else if(filtro === 'SEM_LOCAL'){
     items = inventory.filter(it=>{ const rn = norm(it.rack); return !rn || rn === NO_LOCATION; });
-    label = 'Sem Localização';
+    label = 'No location';
   } else {
     items = inventory.filter(it=>norm(it.estoque)===filtro);
     label = chip.querySelector('.stat-label').textContent;
@@ -2557,7 +2557,7 @@ document.getElementById('stats-bar').addEventListener('click', (e)=>{
   statsModalLabel = label;
 
   document.getElementById('stats-modal-title').textContent = label;
-  document.getElementById('stats-modal-subtitle').textContent = `${items.length} peça(s) encontrada(s).`;
+  document.getElementById('stats-modal-subtitle').textContent = `${items.length} part(s) found.`;
   document.getElementById('stats-modal-tbody').innerHTML = items.length ? items.map(it=>{
     const b = estoqueBadge(it.estoque);
     return `<tr>
@@ -2566,7 +2566,7 @@ document.getElementById('stats-bar').addEventListener('click', (e)=>{
       <td><span class="badge ${b.cls}">${b.label}</span></td>
       <td>${locationLabel(it)}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="4">Nenhuma peça nesta categoria.</td></tr>';
+  }).join('') : '<tr><td colspan="4">No parts in this category.</td></tr>';
 
   document.getElementById('stats-modal-overlay').classList.add('show');
 });
@@ -2582,20 +2582,20 @@ document.getElementById('stats-modal-print-btn').addEventListener('click', ()=>{
     buildStatsPrintReport(statsModalItems, statsModalLabel);
   }catch(err){
     console.error('Erro ao gerar impressão da lista:', err);
-    toast('Erro ao imprimir: ' + err.message, 6000);
+    toast('Print error: ' + err.message, 6000);
   }
 });
 
 function buildPrintReport(){
   const filtered = getCadFiltered().slice().sort((a,b)=>{
     const ra = norm(a.rack), rb = norm(b.rack);
-    if(ra !== rb) return ra.localeCompare(rb, 'pt');
+    if(ra !== rb) return ra.localeCompare(rb, 'en');
     const na = Number(a.nivel) || 0, nb = Number(b.nivel) || 0;
     if(na !== nb) return na - nb;
-    return norm(a.codigo).localeCompare(norm(b.codigo), 'pt');
+    return norm(a.codigo).localeCompare(norm(b.codigo), 'en');
   });
 
-  const dataHora = new Date().toLocaleString('pt-PT');
+  const dataHora = new Date().toLocaleString('en-GB');
 
   const rows = filtered.length ? filtered.map(it => {
     const b = estoqueBadge(it.estoque);
@@ -2605,25 +2605,25 @@ function buildPrintReport(){
       <td class="${stockRowClass(it.estoque)}">${b.label}</td>
       <td>${locationLabel(it)}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="4">Nenhuma peça encontrada com os filtros atuais.</td></tr>';
+  }).join('') : '<tr><td colspan="4">No parts match the current filters.</td></tr>';
 
   document.getElementById('print-report').innerHTML = `
     <div class="rp-head">
       <div class="rp-head-left">
         <img src="${LOGO_DATA_URI}" alt="StockMap">
         <div>
-          <h1>StockMap — Relatório</h1>
+          <h1>StockMap — Report</h1>
           <p>StockMap · Demo</p>
         </div>
       </div>
       <div class="rp-head-right">
-        <p>Gerado em ${dataHora}</p>
+        <p>Generated on ${dataHora}</p>
       </div>
     </div>
-    <p class="rp-meta">${filtered.length} peça(s) listada(s) de ${inventory.length} cadastradas.</p>
+    <p class="rp-meta">${filtered.length} part(s) listed out of ${inventory.length} registered.</p>
     <table>
       <thead>
-        <tr><th>Código</th><th>Descrição</th><th>Stock</th><th>Localização</th></tr>
+        <tr><th>Code</th><th>Description</th><th>Stock</th><th>Location</th></tr>
       </thead>
       <tbody>${rows}</tbody>
     </table>
