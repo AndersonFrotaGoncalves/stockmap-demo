@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockMap — Demo</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/png" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjZTgyNjFiIi8+CjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjQxIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjwvZz4KPGcgZmlsbD0iI2U4MjYxYiI+PHJlY3QgeD0iMTMiIHk9IjI1IiB3aWR0aD0iMzgiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjEzIiB5PSIzNiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMiLz48L2c+CjxyZWN0IHg9IjI5IiB5PSIyOCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI2Y1YjQwMCIvPjwvc3ZnPg==">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #170D0B;
+  --panel: #241512;
+  --panel-2: #2E1C17;
+  --border: #4A2E27;
+  --border-soft: #3A241F;
+  --text: #F5EEDC;
+  --text-dim: #C7B6A3;
+  --text-faint: #8F7C6C;
+
+  --gold: #FFD300;
+  --gold-deep: #E0BC00;
+  --gold-text: #F5C518;
+
+  --red: #E41D11;
+  --red-deep: #FF6B5C;
+  --red-tint: rgba(228,29,17,0.18);
+
+  --green: #6FAE5C;
+  --green-text: #8FCB7C;
+  --green-tint: rgba(111,174,92,0.20);
+
+  --orange: #E8964A;
+  --orange-tint: rgba(232,150,74,0.18);
+
+  --focus: #E41D11;
+  --radius: 4px;
+  --mono: 'IBM Plex Mono', monospace;
+  --cond: 'Barlow Condensed', sans-serif;
+  --sans: 'Inter', sans-serif;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 500px at 100% -10%, rgba(166,25,46,0.06), rgba(166,25,46,0) 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  min-height:100vh;
+}
+
+::selection{ background:var(--gold); color:#241512; }
+
+a{color:inherit;}
+
+button{
+  font-family:var(--sans);
+  cursor:pointer;
+  border:none;
+  background:none;
+  color:inherit;
+}
+input, select{
+  font-family:var(--sans);
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+}
+input:focus, select:focus, button:focus-visible{
+  outline:2px solid var(--focus);
+  outline-offset:1px;
+}
+
+/* ---------- shell ---------- */
+.shell{
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 20px 64px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:22px 0 18px;
+  border-bottom:2px solid var(--red);
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand-mark{
+  width:42px;height:42px;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-mark img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.brand-text h1{
+  font-family:var(--cond);
+  font-weight:700;
+  font-size:24px;
+  letter-spacing:0.3px;
+  margin:0;
+  line-height:1.1;
+  color:var(--red-deep);
+}
+.brand-text p{
+  margin:2px 0 0;
+  font-size:12.5px;
+  color:var(--text-dim);
+}
+
+.tabs{
+  display:flex;
+  gap:4px;
+  background:var(--panel-2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:4px;
+}
+.tab-btn{
+  padding:9px 18px;
+  font-family:var(--cond);
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:0.3px;
+  color:var(--text-dim);
+  border-radius:4px;
+  transition:background .15s, color .15s;
+}
+.tab-btn.active{
+  background:var(--red);
+  color:#FFF6EC;
+}
+.tab-btn:not(.active):hover{
+  color:var(--text);
+  background:var(--panel);
+}
+
+.view{ display:none; padding-top:26px; }
+.view.active{ display:block; }
+
+/* ---------- section headers ---------- */
+.section-head{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin:0 0 12px;
+}
+.section-head .idx{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--gold-text);
+  border:1px solid var(--gold-deep);
+  border-radius:3px;
+  padding:1px 6px;
+  background:rgba(242,183,5,0.12);
+}
+.section-head h2{
+  font-family:var(--cond);
+  font-size:19px;
+  font-weight:600;
+  margin:0;
+  letter-spacing:0.2px;
+  color:var(--text);
+}
+
+/* ---------- resumo rápido ---------- */
+.stats-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+.stat-chip{
+  flex:1;
+  min-width:130px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-left:4px solid var(--border);
+  border-radius:6px;
+  padding:10px 14px;
+  cursor:pointer;
+  transition:border-color .12s, background .12s;
+}
+.stat-chip:hover{ background:var(--panel-2); }
+.stat-chip .stat-num{
+  font-family:var(--cond);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.1;
+  color:var(--text);
+}
+.stat-chip .stat-label{
+  font-size:11px;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  letter-spacing:0.3px;
+  margin-top:2px;
+}
+.stat-chip.positivo{ border-left-color:var(--green); }
+.stat-chip.minimo{ border-left-color:var(--orange); }
+.stat-chip.negativo{ border-left-color:var(--red); }
+.stat-chip.sem-local{ border-left-color:var(--text-faint); }
+.stat-chip.total{ border-left-color:var(--gold); }
+
+/* ---------- search ---------- */
+.search-panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 1px 0 rgba(36,21,18,0.03);
+}
+.search-row{
+  display:flex;
+  gap:10px;
+  position:relative;
+}
+.search-row input{
+  flex:1;
+  padding:13px 14px;
+  font-family:var(--mono);
+  font-size:16px;
+  letter-spacing:0.4px;
+  border-radius:4px;
+  background:var(--panel-2);
+}
+.search-row input::placeholder{
+  color:var(--text-faint);
+  font-family:var(--sans);
+  letter-spacing:normal;
+}
+.btn{
+  padding:0 20px;
+  border-radius:4px;
+  font-family:var(--cond);
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:0.3px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:filter .12s, transform .05s, background .12s;
+  white-space:nowrap;
+}
+.btn:active{ transform:translateY(1px); }
+.btn-primary{ background:var(--red); color:#FFF6EC; }
+.btn-primary:hover{ background:var(--red-deep); }
+.btn-ghost{ background:var(--panel-2); border:1px solid var(--border); color:var(--text); }
+.toggle-btn.active{ background:var(--gold); border-color:var(--gold); color:#241512; font-weight:700; }
+.btn-ghost:hover{ border-color:var(--text-faint); }
+.btn-danger{ background:transparent; color:var(--red); border:1px solid #e3b7bd; }
+.btn-danger:hover{ background:var(--red-tint); }
+.btn-sm{ padding:7px 12px; font-size:13.5px; font-family:var(--sans); font-weight:600; letter-spacing:0; }
+
+.search-hint{
+  margin:10px 2px 0;
+  font-size:12.5px;
+  color:var(--text-faint);
+}
+
+.suggest-list{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0; right:0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:4px;
+  max-height:260px;
+  overflow-y:auto;
+  z-index:20;
+  box-shadow:0 12px 28px rgba(36,21,18,0.16);
+  display:none;
+}
+.suggest-list.show{ display:block; }
+.suggest-item{
+  padding:9px 14px;
+  cursor:pointer;
+  border-bottom:1px solid var(--border-soft);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.suggest-item:last-child{ border-bottom:none; }
+.suggest-item:hover, .suggest-item.hi{ background:var(--panel-2); }
+.suggest-code{ font-family:var(--mono); font-size:13px; color:var(--red); font-weight:600; }
+.suggest-desc{ font-size:12.5px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; text-align:right; }
+
+/* ---------- results layout ---------- */
+.results-grid{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:20px;
+  align-items:start;
+}
+@media (max-width: 860px){
+  .results-grid{ grid-template-columns:1fr; }
+}
+
+.info-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+}
+.info-card-head{
+  padding:14px 18px;
+  border-bottom:1px solid var(--border-soft);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.info-card-head h3{
+  margin:0;
+  font-family:var(--cond);
+  font-size:16px;
+  font-weight:600;
+  color:var(--text);
+}
+.badge{
+  font-size:11px;
+  font-weight:700;
+  font-family:var(--sans);
+  letter-spacing:0.3px;
+  padding:3px 9px;
+  border-radius:20px;
+}
+.badge-green{ background:var(--green-tint); color:var(--green-text); border:1px solid rgba(79,121,66,0.35);}
+.badge-red{ background:var(--red-tint); color:var(--red-deep); border:1px solid rgba(228,29,17,0.3);}
+.badge-orange{ background:var(--orange-tint); color:var(--orange); border:1px solid rgba(181,101,29,0.3);}
+.badge-grey{ background:var(--panel-2); color:var(--text-dim); border:1px solid var(--border);}
+
+.info-body{ padding:16px 18px 18px; }
+.info-desc{
+  font-size:14.5px;
+  line-height:1.5;
+  margin:0 0 16px;
+  min-height:44px;
+  color:var(--text);
+}
+.info-field-row{
+  display:flex;
+  gap:10px;
+  padding:9px 0;
+  border-top:1px solid var(--border-soft);
+}
+.info-field-row:first-of-type{ border-top:none; }
+.info-field-label{
+  width:88px;
+  flex:0 0 auto;
+  color:var(--text-faint);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  padding-top:2px;
+}
+.info-field-value{
+  font-family:var(--mono);
+  font-size:14px;
+  color:var(--text);
+}
+.location-callout{
+  margin-top:14px;
+  padding:12px 14px;
+  background:var(--panel-2);
+  border:1px dashed var(--border);
+  border-radius:4px;
+  font-family:var(--cond);
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:0.3px;
+  text-align:center;
+  color:var(--text-dim);
+}
+.location-callout.hit{
+  border:1px solid var(--red);
+  background:var(--red-tint);
+  color:var(--red-deep);
+}
+.multi-loc-list{
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.multi-loc-item{
+  font-family:var(--mono);
+  font-size:12.5px;
+  background:var(--panel-2);
+  border:1px solid var(--border-soft);
+  border-radius:3px;
+  padding:6px 10px;
+  color:var(--text-dim);
+}
+
+.help-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.help-list li{
+  display:flex;
+  gap:10px;
+  font-size:13px;
+  color:var(--text-dim);
+}
+.help-num{
+  flex:0 0 auto;
+  width:19px; height:19px;
+  border-radius:50%;
+  background:var(--panel-2);
+  border:1px solid var(--gold-deep);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--gold-text);
+}
+
+/* ---------- rack grid ---------- */
+.grid-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:18px;
+}
+.grid-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.grid-card-head h3{
+  margin:0;
+  font-family:var(--cond);
+  font-size:16px;
+  font-weight:600;
+  color:var(--text);
+}
+/* ---------- prateleiras físicas ---------- */
+.rack-shelves{
+  flex:1;
+  min-width:0;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding-bottom:6px;
+}
+.shelf-tower-wrap{ flex:0 0 auto; text-align:center; }
+.shelf-tower-label{
+  font-family:var(--mono);
+  font-weight:700;
+  font-size:12px;
+  color:var(--text-dim);
+  margin-bottom:4px;
+}
+.shelf-tower-wrap.tower-hit .shelf-tower-label{ color:var(--amber); }
+.shelf-tower{
+  display:flex;
+  flex-direction:column-reverse;
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  overflow:hidden;
+  width:46px;
+}
+.shelf-tower-wrap.tower-hit .shelf-tower{ border-color:var(--amber); }
+.shelf-band{
+  height:9px;
+  border-top:1px solid var(--border-soft);
+  background:var(--panel-2);
+}
+.shelf-band:first-child{ border-top:none; }
+.shelf-band.occupied{ background:rgba(111,174,92,0.35); }
+.shelf-band.shelf-hit{ cursor:help; }
+.shelf-band.shelf-hit{ background:var(--red) !important; }
+
+.legend{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.legend-item{
+  display:flex; align-items:center; gap:6px;
+  font-size:11.5px;
+  color:var(--text-dim);
+}
+.legend-swatch{ width:11px; height:11px; border-radius:2px; }
+
+.grid-row{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+
+.special-wrap{ width:230px; flex-shrink:0; }
+.special-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+  gap:8px;
+}
+.special-chip{
+  border:1px solid var(--border-soft);
+  background:var(--panel-2);
+  border-radius:4px;
+  padding:9px 12px;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:border-color .12s;
+}
+.special-chip:hover{ border-color:var(--text-faint); }
+.special-chip .code{ font-family:var(--mono); color:var(--red); display:block; font-size:12px; font-weight:600; }
+.special-chip .name{ color:var(--text-dim); margin-top:2px; display:block; }
+.special-chip.hit{
+  border-color:var(--green);
+  background:var(--green-tint);
+}
+.special-chip.hit .name{ color:var(--green-text); }
+.special-chip .level{
+  display:none;
+  margin-top:4px;
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  color:var(--bg);
+  background:var(--green-text);
+  padding:1px 7px;
+  border-radius:10px;
+}
+.special-chip.hit .level:not(:empty){ display:inline-block; }
+
+/* ---------- cadastro view ---------- */
+.cad-toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:16px;
+}
+.cad-toolbar input[type="search"]{
+  flex:1;
+  min-width:220px;
+  padding:11px 14px;
+  font-size:14px;
+  background:var(--panel);
+}
+.cad-toolbar select{
+  padding:11px 10px;
+  font-size:13.5px;
+  background:var(--panel);
+}
+.cad-stats{
+  font-size:12.5px;
+  color:var(--text-dim);
+  margin-bottom:12px;
+}
+.cad-stats b{ color:var(--text); }
+
+.table-wrap{
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  background:var(--panel);
+}
+table.cad-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+table.cad-table thead th{
+  text-align:left;
+  padding:10px 12px;
+  background:var(--panel-2);
+  border-bottom:1px solid var(--border);
+  color:var(--text-dim);
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:0.4px;
+  white-space:nowrap;
+}
+table.cad-table tbody td{
+  padding:9px 12px;
+  border-bottom:1px solid var(--border-soft);
+  vertical-align:top;
+}
+table.cad-table tbody tr:last-child td{ border-bottom:none; }
+table.cad-table tbody tr:hover{ background:var(--panel-2); }
+.cad-code{ font-family:var(--mono); color:var(--red); font-weight:600; white-space:nowrap; }
+.cad-desc{ max-width:360px; }
+.cad-loc{ font-family:var(--mono); white-space:nowrap; color:var(--text-dim); }
+.cad-actions{ display:flex; gap:6px; white-space:nowrap; }
+.icon-btn{
+  width:28px; height:28px;
+  border-radius:4px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text-dim);
+}
+.icon-btn:hover{ color:var(--text); border-color:var(--text-faint); }
+.icon-btn.danger:hover{ color:var(--red); border-color:#e3b7bd; }
+
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  font-size:12.5px;
+  color:var(--text-dim);
+  border-top:1px solid var(--border-soft);
+  flex-wrap:wrap;
+  gap:10px;
+}
+.pagination .pg-btns{ display:flex; gap:6px; }
+.pagination button{
+  border:1px solid var(--border);
+  background:var(--panel-2);
+  border-radius:4px;
+  padding:5px 11px;
+  font-size:12.5px;
+  color:var(--text-dim);
+}
+.pagination button:hover:not(:disabled){ color:var(--text); }
+.pagination button:disabled{ opacity:0.4; cursor:default; }
+
+.empty-state{
+  padding:40px 20px;
+  text-align:center;
+  color:var(--text-faint);
+  font-size:13.5px;
+}
+
+/* ---------- modal ---------- */
+.modal-overlay{
+  position:fixed; inset:0;
+  background:rgba(36,21,18,0.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  padding:20px;
+}
+.modal-overlay.show{ display:flex; }
+.modal{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  width:100%;
+  max-width:480px;
+  padding:22px;
+}
+.modal h3{
+  margin:0 0 4px;
+  font-family:var(--cond);
+  font-size:19px;
+  font-weight:600;
+  color:var(--red-deep);
+}
+.modal p.sub{
+  margin:0 0 18px;
+  font-size:12.5px;
+  color:var(--text-faint);
+}
+.field{ margin-bottom:13px; }
+.field label{
+  display:block;
+  font-size:12px;
+  color:var(--text-dim);
+  margin-bottom:5px;
+  text-transform:uppercase;
+  letter-spacing:0.4px;
+}
+.field input, .field select{
+  width:100%;
+  padding:10px 12px;
+  font-size:14px;
+  background:var(--panel-2);
+}
+.field-row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:18px;
+}
+.field-error{
+  font-size:11.5px;
+  color:var(--red);
+  margin-top:4px;
+  display:none;
+}
+.field-error.show{ display:block; }
+
+.toast{
+  position:fixed;
+  bottom:22px; left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  padding:11px 18px;
+  border-radius:5px;
+  font-size:13px;
+  color:var(--text);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s, transform .18s;
+  z-index:200;
+  box-shadow:0 10px 30px rgba(36,21,18,0.18);
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+
+.export-bar{ display:flex; gap:8px; }
+
+.sap-alert{
+  display:flex; align-items:center; gap:10px;
+  background:var(--red-tint);
+  border:1px solid var(--red);
+  color:var(--red-deep);
+  border-radius:6px;
+  padding:10px 14px;
+  font-size:13px;
+  font-weight:600;
+  margin-top:16px;
+}
+
+.dia-badge{
+  display:inline-block;
+  background:var(--gold);
+  color:#241512;
+  font-family:var(--cond);
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:0.3px;
+  padding:4px 12px;
+  border-radius:20px;
+}
+.matricula-badge{
+  display:inline-block;
+  background:var(--panel-2);
+  border:1px solid var(--border);
+  color:var(--text-dim);
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.3px;
+  padding:3px 12px;
+  border-radius:20px;
+}
+
+/* ---------- relatório de impressão ---------- */
+#print-report{ display:none; }
+#print-report .rp-head{
+  display:flex; align-items:center; gap:14px; justify-content:space-between;
+  border-bottom:3px solid #E41D11; padding-bottom:12px; margin-bottom:16px;
+}
+#print-report .rp-head-left{ display:flex; align-items:center; gap:12px; }
+#print-report .rp-head-left img{ width:38px; height:auto; display:block; }
+#print-report .rp-head h1{ font-family:var(--cond); font-size:21px; margin:0; color:#1a1a1a; }
+#print-report .rp-head p{ margin:2px 0 0; font-size:11.5px; color:#555; }
+#print-report .rp-head-right{ text-align:right; font-size:11px; color:#555; }
+#print-report .rp-meta{ font-size:11.5px; color:#444; margin-bottom:14px; }
+#print-report table{ width:100%; border-collapse:collapse; font-size:11px; }
+#print-report th, #print-report td{ border:1px solid #ccc; padding:6px 8px; text-align:left; }
+#print-report th{ background:#f2f2f2; font-family:var(--cond); font-weight:700; font-size:11px; letter-spacing:0.2px; text-transform:uppercase; color:#1a1a1a; }
+#print-report tbody tr:nth-child(even){ background:#fafafa; }
+#print-report td.rp-stock-negativo{ font-weight:700; color:#B20C0F; }
+#print-report td.rp-stock-minimo{ font-weight:700; color:#8a5a00; }
+
+#print-aprov{ display:none; }
+#print-aprov .ap-tecnico{
+  padding-bottom:16px;
+  page-break-inside:avoid; break-inside:avoid;
+  page-break-after:always; break-after:page;
+}
+#print-aprov .ap-tecnico:last-child{ page-break-after:auto; break-after:auto; }
+#print-aprov .ap-head{
+  display:flex; align-items:center; gap:14px; justify-content:space-between;
+  border-bottom:3px solid #E41D11; padding-bottom:12px; margin-bottom:16px;
+}
+#print-aprov .ap-head-left{ display:flex; align-items:center; gap:12px; }
+#print-aprov .ap-head-left img{ width:38px; height:auto; display:block; }
+#print-aprov .ap-head h1{ font-family:var(--cond); font-size:21px; margin:0; color:#1a1a1a; }
+#print-aprov .ap-head p{ margin:2px 0 0; font-size:11.5px; color:#555; }
+#print-aprov .ap-head-right{ text-align:right; font-size:11px; color:#555; }
+#print-aprov .ap-matricula-print{
+  display:inline-block;
+  background:#E41D11;
+  color:#fff;
+  font-family:var(--cond);
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:1px;
+  padding:6px 14px;
+  border-radius:5px;
+  margin-bottom:6px;
+}
+#print-aprov .ap-meta{ font-size:11.5px; color:#444; margin-bottom:14px; }
+#print-aprov table{ width:100%; border-collapse:collapse; font-size:11px; }
+#print-aprov th, #print-aprov td{ border:1px solid #ccc; padding:6px 8px; text-align:left; }
+#print-aprov th{ background:#f2f2f2; font-family:var(--cond); font-weight:700; font-size:11px; letter-spacing:0.2px; text-transform:uppercase; color:#1a1a1a; }
+#print-aprov tbody tr:nth-child(even){ background:#fafafa; }
+#print-aprov td.ap-check{ width:38px; text-align:center; }
+#print-aprov .ap-box{ display:inline-block; width:14px; height:14px; border:1.5px solid #444; }
+#print-aprov td.ap-not-found{ font-style:italic; color:#900; }
+
+@media print{
+  html, body{ background:#fff !important; }
+  .shell, .modal-overlay, .toast{ display:none !important; }
+  #print-report{ display:block; background:#fff; color:#111; }
+  #print-aprov{ display:block; background:#fff; color:#111; }
+  #print-report, #print-report *, #print-aprov, #print-aprov *{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  @page{ margin:14mm; background:#fff; }
+}
+
+@media (max-width:900px){
+  .grid-row{ flex-direction:column; }
+  .special-wrap{ width:100%; }
+  .special-grid{ grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); }
+}
+
+@media (max-width:640px){
+  .topbar{ flex-direction:column; align-items:flex-start; }
+  .tabs{ width:100%; }
+  .tab-btn{ flex:1; text-align:center; }
+  .field-row2{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div id="demo-banner" style="position:sticky;top:0;z-index:9999;background:#f5b400;color:#1a0f00;font:600 14px/1.4 system-ui,sans-serif;padding:8px 16px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center">
+  <span>🧪 Versão de demonstração — todos os dados são fictícios · PIN de edição: <b>9999</b></span>
+  <a href="exemplos/exemplo_relatorio_sap.xlsx" download style="color:#1a0f00">⬇ Exemplo relatório SAP</a>
+  <a href="exemplos/exemplo_reabastecimento.xlsx" download style="color:#1a0f00">⬇ Exemplo reabastecimento</a>
+  <a href="#" onclick="window.__resetDemo();return false" style="color:#1a0f00">↺ Repor dados</a>
+</div>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjZTgyNjFiIi8+CjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjQxIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjwvZz4KPGcgZmlsbD0iI2U4MjYxYiI+PHJlY3QgeD0iMTMiIHk9IjI1IiB3aWR0aD0iMzgiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjEzIiB5PSIzNiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMiLz48L2c+CjxyZWN0IHg9IjI5IiB5PSIyOCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI2Y1YjQwMCIvPjwvc3ZnPg==" alt="StockMap" /></div>
+      <div class="brand-text">
+        <h1>StockMap</h1>
+        <p>Localização de peças &middot; racks &amp; níveis</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-view="mapa">Mapa &amp; Busca</button>
+      <button class="tab-btn" data-view="cadastro">Cadastro</button>
+      <button class="tab-btn" data-view="aprov">Aprovisionamento</button>
+    </nav>
+  </header>
+
+  <!-- ============ VIEW: MAPA & BUSCA ============ -->
+  <section class="view active" id="view-mapa">
+
+    <div class="stats-bar" id="stats-bar"></div>
+
+    <div class="search-panel">
+      <div class="section-head" style="margin-bottom:14px;">
+        <span class="idx">01</span>
+        <h2>Pesquisar peça</h2>
+      </div>
+      <div class="search-row">
+        <input type="text" id="search-input" placeholder="Digite o código da peça (ex: CL-14852)" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary" id="search-btn">Buscar</button>
+        <div class="suggest-list" id="suggest-list"></div>
+      </div>
+      <p class="search-hint">Digite o código e pressione Enter — o mapa atualiza automaticamente. Também é possível buscar por parte da descrição.</p>
+    </div>
+
+    <div class="results-grid">
+      <!-- Info column -->
+      <div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <h3>Informações da peça</h3>
+            <span class="badge badge-grey" id="status-badge">—</span>
+          </div>
+          <div class="info-body">
+            <p class="info-desc" id="info-desc">Digite um código acima para localizar uma peça no estoque.</p>
+            <div class="info-field-row">
+              <div class="info-field-label">Código</div>
+              <div class="info-field-value" id="info-codigo">—</div>
+            </div>
+            <div class="info-field-row">
+              <div class="info-field-label">Rack</div>
+              <div class="info-field-value" id="info-rack">—</div>
+            </div>
+            <div class="info-field-row">
+              <div class="info-field-label">Nível</div>
+              <div class="info-field-value" id="info-nivel">—</div>
+            </div>
+            <div class="location-callout" id="location-callout">Aguardando busca</div>
+            <div class="multi-loc-list" id="multi-loc-list"></div>
+          </div>
+        </div>
+
+        <div class="info-card" style="margin-top:16px;">
+          <div class="info-card-head"><h3>Como usar</h3></div>
+          <div class="info-body">
+            <ul class="help-list">
+              <li><span class="help-num">1</span>Digite o código da peça no campo de busca.</li>
+              <li><span class="help-num">2</span>As informações da peça aparecem automaticamente ao lado.</li>
+              <li><span class="help-num">3</span>No mapa, o Rack correspondente fica destacado em amarelo.</li>
+              <li><span class="help-num">4</span>Dentro do rack, a posição exata do Nível fica destacada em vermelho.</li>
+              <li><span class="help-num">5</span>Siga até o corredor indicado e localize a posição marcada.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid column -->
+      <div class="grid-card">
+        <div class="grid-card-head">
+          <h3>Mapa dos racks</h3>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>Rack</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span>Posição exata</div>
+            <div class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span>Local especial</div>
+          </div>
+        </div>
+        <div class="grid-row">
+          <div class="rack-shelves" id="rack-view-prateleiras"></div>
+        </div>
+
+        <div class="special-wrap" style="width:100%; margin-top:20px;">
+          <div class="section-head" style="margin-bottom:10px;">
+            <span class="idx">02</span>
+            <h2 style="font-size:16px;">Localizações especiais</h2>
+          </div>
+          <div class="special-grid" id="special-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: CADASTRO ============ -->
+  <section class="view" id="view-cadastro">
+
+    <div class="section-head">
+      <span class="idx">01</span>
+      <h2>Base de peças cadastradas</h2>
+    </div>
+    <p class="cad-stats" id="cad-stats">Carregando…</p>
+
+    <div class="cad-toolbar">
+      <input type="search" id="cad-search" placeholder="Filtrar por código ou descrição…">
+      <select id="cad-filter-rack"><option value="">Todos os racks</option></select>
+      <select id="cad-filter-estoque">
+        <option value="">Toda situação</option>
+        <option value="STOCK POSITIVO">Stock Positivo</option>
+        <option value="STOCK MINIMO">Stock Mínimo</option>
+        <option value="STOCK NEGATIVO">Stock Negativo</option>
+      </select>
+      <button class="btn btn-ghost toggle-btn" id="cad-filter-armarios-btn">🗄 Zonas especiais</button>
+      <button class="btn btn-ghost toggle-btn" id="cad-filter-duplicados-btn">🔀 Múltiplas localizações</button>
+      <button class="btn btn-primary" id="cad-new-btn">+ Nova peça</button>
+    </div>
+
+    <div class="table-wrap">
+      <div style="overflow-x:auto;">
+        <table class="cad-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descrição</th>
+              <th>Stock</th>
+              <th>Localização</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cad-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="cad-pagination"></div>
+    </div>
+
+    <div id="sap-alert-banner" class="sap-alert" style="display:none;"></div>
+
+    <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <p class="search-hint" style="margin:0;">Alterações feitas aqui são salvas na hora para todo o departamento.</p>
+        <p class="search-hint" id="sap-last-update" style="margin:4px 0 0; font-weight:600;">Carregando última atualização do SAP…</p>
+      </div>
+      <div class="export-bar">
+        <button class="btn btn-ghost btn-sm" id="import-sap-btn">📥 Atualizar Stock via SAP</button>
+        <input type="file" id="import-sap-input" accept=".xlsx,.xls,.xlsm,.csv" style="display:none;">
+        <button class="btn btn-ghost btn-sm" id="export-csv-btn">Exportar CSV</button>
+        <button class="btn btn-primary btn-sm" id="print-report-btn">🖨 Imprimir Relatório</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: APROVISIONAMENTO TÉCNICOS ============ -->
+  <section class="view" id="view-aprov">
+    <div class="search-panel">
+      <div class="section-head" style="margin-bottom:14px;">
+        <span class="idx">⚙</span>
+        <h2>Configurações de técnicos</h2>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
+        <input type="text" id="tecnico-search-input" placeholder="Buscar técnico por número (ex: T03) ou nome…" autocomplete="off" style="flex:1; min-width:220px; padding:10px 12px;">
+        <button class="btn btn-primary btn-sm" id="tecnico-search-btn">Buscar</button>
+        <button class="btn btn-ghost btn-sm" id="tecnico-new-btn">+ Novo técnico</button>
+      </div>
+      <p class="search-hint" style="margin:0 0 14px;">Digite o número do técnico e pressione Enter — as informações completas aparecem abaixo, com opção de editar.</p>
+      <div id="tecnico-search-results"></div>
+    </div>
+
+    <div class="search-panel">
+      <div class="section-head" style="margin-bottom:14px;">
+        <span class="idx">01</span>
+        <h2>Importar pedido de reabastecimento</h2>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="import-aprov-btn">📥 Importar Export SAP (reabastecimento)</button>
+        <input type="file" id="import-aprov-input" accept=".xlsx,.xls,.xlsm,.csv" style="display:none;">
+        <span class="search-hint" id="aprov-status" style="margin:0;">Nenhum arquivo importado ainda nesta sessão.</span>
+      </div>
+      <p class="search-hint">A localização (rack/nível) de cada peça é puxada automaticamente do nosso banco de dados. Isso não altera o estoque — só monta a lista de separação.</p>
+    </div>
+
+    <div class="search-panel" id="aprov-results" style="display:none;">
+      <div class="section-head" style="margin-bottom:14px;">
+        <span class="idx">02</span>
+        <h2>Lista por técnico</h2>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+        <select id="aprov-filter-tecnico"></select>
+        <button class="btn btn-primary btn-sm" id="print-aprov-btn">🖨 Imprimir por Técnico</button>
+      </div>
+      <div id="aprov-sem-local" style="display:none; margin-bottom:24px;"></div>
+      <div id="aprov-groups"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ RELATÓRIO DE APROVISIONAMENTO PARA IMPRESSÃO ============ -->
+<div id="print-aprov"></div>
+
+<!-- ============ RELATÓRIO PARA IMPRESSÃO ============ -->
+<div id="print-report"></div>
+
+<!-- ============ MODAL: ADD / EDIT ============ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3 id="modal-title">Nova peça</h3>
+    <p class="sub">Preencha os dados de identificação e localização da peça.</p>
+    <form id="item-form">
+      <div class="field">
+        <label for="f-codigo">Código da peça</label>
+        <input type="text" id="f-codigo" required>
+        <div class="field-error" id="err-codigo">Informe um código.</div>
+      </div>
+      <div class="field">
+        <label for="f-desc">Descrição</label>
+        <input type="text" id="f-desc" required>
+        <div class="field-error" id="err-desc">Informe uma descrição.</div>
+      </div>
+      <div class="field">
+        <label for="f-estoque">Stock</label>
+        <select id="f-estoque">
+          <option value="STOCK POSITIVO">Stock Positivo</option>
+          <option value="STOCK MINIMO">Stock Mínimo</option>
+          <option value="STOCK NEGATIVO">Stock Negativo</option>
+        </select>
+      </div>
+      <div class="field-row2">
+        <div class="field">
+          <label for="f-rack">Rack</label>
+          <select id="f-rack"></select>
+        </div>
+        <div class="field">
+          <label for="f-nivel">Nível</label>
+          <input type="number" id="f-nivel" min="1" max="20" placeholder="1–20">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="modal-save-btn">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="stats-modal-overlay">
+  <div class="modal" style="max-width:760px;">
+    <h3 id="stats-modal-title">Lista de peças</h3>
+    <p class="sub" id="stats-modal-subtitle"></p>
+    <div class="table-wrap" style="max-height:55vh; overflow-y:auto;">
+      <div style="overflow-x:auto;">
+        <table class="cad-table">
+          <thead><tr><th>Código</th><th>Descrição</th><th>Stock</th><th>Localização</th></tr></thead>
+          <tbody id="stats-modal-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="stats-modal-close-btn">Fechar</button>
+      <button type="button" class="btn btn-primary" id="stats-modal-print-btn">🖨 Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pin-modal-overlay">
+  <div class="modal" style="max-width:320px;">
+    <h3>Confirmar PIN</h3>
+    <p class="sub">Digite o PIN de 4 dígitos para continuar.</p>
+    <div class="field">
+      <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" style="text-align:center; font-size:24px; letter-spacing:10px;">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="pin-cancel-btn">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="pin-confirm-btn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tecnico-modal-overlay">
+  <div class="modal">
+    <h3 id="tecnico-modal-title">Novo técnico</h3>
+    <p class="sub">Código, nome, dia de rota e matrícula da carrinha.</p>
+    <form id="tecnico-form">
+      <div class="field">
+        <label for="tf-codigo">Código (ex: T930)</label>
+        <input type="text" id="tf-codigo" required>
+        <div class="field-error" id="tecnico-err-codigo">Informe um código válido.</div>
+      </div>
+      <div class="field">
+        <label for="tf-nome">Nome</label>
+        <input type="text" id="tf-nome" required>
+        <div class="field-error" id="tecnico-err-nome">Informe um nome.</div>
+      </div>
+      <div class="field-row2">
+        <div class="field">
+          <label for="tf-dia">Dia da rota</label>
+          <select id="tf-dia">
+            <option value="">—</option>
+            <option>Segunda</option>
+            <option>Terça</option>
+            <option>Quarta</option>
+            <option>Quinta</option>
+            <option>Sexta</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tf-matricula">Matrícula</label>
+          <input type="text" id="tf-matricula" placeholder="XX-00-XX">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="tecnico-modal-cancel-btn">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="tecnico-modal-save-btn">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ===== DEMO: Firestore simulado no browser (dados fictícios em localStorage) ===== */
+import * as XLSX from "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm";
+const __KEY = 'stockmap-demo-v1';
+let __db = {};
+try { __db = JSON.parse(localStorage.getItem(__KEY) || '{}'); } catch(e) { __db = {}; }
+const __save = () => { try { localStorage.setItem(__KEY, JSON.stringify(__db)); } catch(e) {} };
+const __listeners = [];
+const __rid = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4);
+const __col = (n) => (__db[n] = __db[n] || {});
+function __colSnap(name){
+  const docs = Object.entries(__col(name)).map(([id, d]) => ({ id, data: () => ({ ...d }) }));
+  return { docs, empty: docs.length === 0, size: docs.length, forEach: (f) => docs.forEach(f) };
+}
+function __docSnap(ref){
+  const d = __col(ref.col)[ref.id];
+  return { id: ref.id, exists: () => d !== undefined, data: () => (d ? { ...d } : undefined) };
+}
+function __notify(colName){
+  __save();
+  __listeners.forEach(l => {
+    if (l.ref.type === 'col' && l.ref.name === colName) l.cb(__colSnap(colName));
+    if (l.ref.type === 'doc' && l.ref.col === colName) l.cb(__docSnap(l.ref));
+  });
+}
+const initializeApp = () => ({});
+const getFirestore = () => ({});
+const collection = (_db, name) => ({ type: 'col', name });
+function doc(a, b, c){
+  if (a && a.type === 'col') return { type: 'doc', col: a.name, id: b || __rid() };
+  return { type: 'doc', col: b, id: c };
+}
+async function getDocs(ref){ return __colSnap(ref.name); }
+function onSnapshot(ref, cb){
+  const l = { ref, cb }; __listeners.push(l);
+  setTimeout(() => cb(ref.type === 'col' ? __colSnap(ref.name) : __docSnap(ref)), 0);
+  return () => { const i = __listeners.indexOf(l); if (i >= 0) __listeners.splice(i, 1); };
+}
+async function addDoc(colRef, data){ const id = __rid(); __col(colRef.name)[id] = { ...data }; __notify(colRef.name); return { id }; }
+async function setDoc(ref, data, opts){ const c = __col(ref.col); c[ref.id] = (opts && opts.merge) ? { ...(c[ref.id] || {}), ...data } : { ...data }; __notify(ref.col); }
+async function updateDoc(ref, data){ const c = __col(ref.col); c[ref.id] = { ...(c[ref.id] || {}), ...data }; __notify(ref.col); }
+async function deleteDoc(ref){ delete __col(ref.col)[ref.id]; __notify(ref.col); }
+function writeBatch(){
+  const ops = [];
+  return {
+    set: (r, d) => ops.push(() => { __col(r.col)[r.id] = { ...d }; return r.col; }),
+    update: (r, d) => ops.push(() => { const c = __col(r.col); c[r.id] = { ...(c[r.id] || {}), ...d }; return r.col; }),
+    delete: (r) => ops.push(() => { delete __col(r.col)[r.id]; return r.col; }),
+    commit: async () => { const cols = new Set(ops.map(f => f())); cols.forEach(__notify); }
+  };
+}
+window.__resetDemo = () => { try { localStorage.removeItem(__KEY); } catch(e) {} location.reload(); };
+const firebaseConfig = {};
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getFirestore(firebaseApp);
+const pecasCol = collection(db, 'pecas');
+
+window.addEventListener('error', (e)=>{
+  console.error('Erro não tratado:', e.error || e.message);
+  const t = document.getElementById('toast');
+  if(t){
+    t.textContent = 'Erro: ' + (e.message || 'algo deu errado');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 6000);
+  }
+});
+const sapStatusDoc = doc(db, 'meta', 'sap_status');
+
+const RACK_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+const LEVELS = Array.from({length:20}, (_,i)=>i+1);
+const SPECIAL_LOCATIONS = [{"code": "Z-01", "name": "Zona pequenas peças"}, {"code": "Z-02", "name": "Bancada de testes"}, {"code": "Z-03", "name": "Armazém exterior"}, {"code": "Z-04", "name": "Devoluções"}, {"code": "OUTROS", "name": "Outros"}];
+const NO_LOCATION = "SEM LOCALIZACAO";
+
+/* RAW_DATA is injected below as [codigo, descricao, estoque, rack, nivel][] */
+const RAW_DATA = [["CL-14852", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "D", 15], ["CL-50851", "TUBO COBRE 3/8", "STOCK NEGATIVO", "A", 10], ["CL-64104", "SUPORTE PAREDE 450MM", "STOCK POSITIVO", "D", 13], ["CL-96831", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "G", 17], ["CL-70515", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "H", 2], ["CL-67949", "SENSOR TEMPERATURA NTC 10K", "STOCK POSITIVO", "G", 3], ["CL-23864", "LAMELA ORIENTÁVEL CINZA", "STOCK POSITIVO", "F", 7], ["CL-67592", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "C", 10], ["CL-66906", "PRESSOSTATO ALTA 42 BAR", "STOCK MINIMO", "B", 13], ["CL-88941", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "Z-04", 8], ["CL-74774", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "C", 2], ["CL-84302", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "E", 7], ["CL-74611", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "G", 12], ["CL-37256", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "Z-03", 6], ["CL-20628", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "F", 8], ["CL-24838", "RELÉ 230V", "STOCK NEGATIVO", "F", 7], ["CL-14909", "LAMELA ORIENTÁVEL CINZA", "STOCK POSITIVO", "Z-02", 5], ["CL-13179", "FUSÍVEL CERÂMICO 5A", "STOCK MINIMO", "Z-04", 7], ["CL-19758", "PLACA ELETRÓNICA DISPLAY", "STOCK MINIMO", "D", 8], ["CL-84254", "PRESSOSTATO ALTA 42 BAR", "STOCK MINIMO", "A", 12], ["CL-20481", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "G", 5], ["CL-58787", "ISOLAMENTO TUBO 9MM", "STOCK POSITIVO", "J", 3], ["CL-63607", "BOBINA VÁLVULA 4 VIAS 230V", "STOCK POSITIVO", "E", 3], ["CL-21018", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "Z-02", 5], ["CL-48725", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "Z-02", 2], ["CL-42905", "FUSÍVEL CERÂMICO 5A", "STOCK MINIMO", "C", 16], ["CL-89715", "COMANDO À DISTÂNCIA MODELO K1", "STOCK MINIMO", "Z-01", 8], ["CL-47302", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "F", 1], ["CL-59226", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "Z-01", 5], ["CL-35962", "RELÉ 12V", "STOCK POSITIVO", "I", 3], ["CL-13802", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "I", 18], ["CL-29830", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "H", 19], ["CL-92793", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "G", 2], ["CL-79239", "HÉLICE VENTILADOR 400MM", "STOCK POSITIVO", "A", 17], ["CL-23289", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "C", 18], ["CL-53905", "FUSÍVEL CERÂMICO 5A", "STOCK NEGATIVO", "E", 11], ["CL-33978", "FUSÍVEL CERÂMICO 5A", "STOCK POSITIVO", "E", 5], ["CL-57204", "SUPORTE PAREDE 450MM", "STOCK POSITIVO", "D", 3], ["CL-71614", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "J", 20], ["CL-56067", "RELÉ 230V", "STOCK POSITIVO", "I", 7], ["CL-86214", "TUBO COBRE 3/8", "STOCK POSITIVO", "E", 12], ["CL-94474", "BOMBA CONDENSADOS MINI", "STOCK MINIMO", "I", 5], ["CL-67731", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "I", 20], ["CL-81349", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "Z-03", 8], ["CL-35551", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "F", 12], ["CL-93743", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "Z-01", 10], ["CL-44829", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "F", 14], ["CL-94473", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "D", 1], ["CL-71027", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "E", 8], ["CL-72784", "PLACA ELETRÓNICA DISPLAY", "STOCK MINIMO", "A", 20], ["CL-84417", "TUBO COBRE 1/4", "STOCK POSITIVO", "H", 9], ["CL-30849", "TUBO COBRE 1/2", "STOCK POSITIVO", "H", 13], ["CL-72928", "PARAFUSO AUTOROSCANTE 3.9x13", "STOCK POSITIVO", "I", 8], ["CL-41377", "HÉLICE VENTILADOR 450MM", "STOCK POSITIVO", "D", 7], ["CL-70984", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "H", 6], ["CL-83207", "PLACA ELETRÓNICA DISPLAY", "STOCK POSITIVO", "OUTROS", 4], ["CL-75615", "BOMBA CONDENSADOS CALHA", "STOCK MINIMO", "D", 15], ["CL-47674", "MOTOR VENTILADOR INTERIOR 35W", "STOCK POSITIVO", "G", 16], ["CL-28677", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "B", 19], ["CL-37307", "MOTOR LAMELA SÍNCRONO", "STOCK POSITIVO", "H", 6], ["CL-51849", "BOMBA CONDENSADOS CALHA", "STOCK POSITIVO", "J", 7], ["CL-66875", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "G", 15], ["CL-40327", "TUBO COBRE 1/2", "STOCK POSITIVO", "G", 1], ["CL-80215", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "F", 9], ["CL-53625", "BOMBA CONDENSADOS CALHA", "STOCK NEGATIVO", "C", 18], ["CL-60704", "TUBO COBRE 3/8", "STOCK POSITIVO", "D", 3], ["CL-91736", "RELÉ 12V", "STOCK POSITIVO", "D", 16], ["CL-45420", "SUPORTE PAREDE 450MM", "STOCK POSITIVO", "Z-03", 10], ["CL-50871", "RELÉ 230V", "STOCK POSITIVO", "F", 11], ["CL-21725", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "C", 14], ["CL-96185", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK MINIMO", "J", 13], ["CL-88101", "CONDENSADOR ARRANQUE 35UF", "STOCK NEGATIVO", "F", 5], ["CL-77881", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "C", 8], ["CL-71897", "HÉLICE VENTILADOR 450MM", "STOCK POSITIVO", "F", 15], ["CL-55992", "PARAFUSO AUTOROSCANTE 3.9x13", "STOCK POSITIVO", "F", 20], ["CL-58398", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "C", 17], ["CL-80335", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "A", 3], ["CL-72227", "FILTRO DE AR CARVÃO ATIVO", "STOCK POSITIVO", "G", 16], ["CL-66429", "MOTOR VENTILADOR INTERIOR 35W", "STOCK MINIMO", "G", 12], ["CL-57931", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "D", 2], ["CL-25431", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "E", 14], ["CL-47132", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "A", 10], ["CL-40696", "MOTOR LAMELA SÍNCRONO", "STOCK POSITIVO", "D", 18], ["CL-78649", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "A", 19], ["CL-16794", "RELÉ 230V", "STOCK POSITIVO", "H", 11], ["CL-49877", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK POSITIVO", "OUTROS", 3], ["CL-37877", "SENSOR TEMPERATURA NTC 10K", "STOCK POSITIVO", "C", 12], ["CL-40089", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK POSITIVO", "C", 13], ["CL-53427", "ISOLAMENTO TUBO 9MM", "STOCK POSITIVO", "G", 4], ["CL-81553", "FILTRO DE AR CARVÃO ATIVO", "STOCK MINIMO", "I", 10], ["CL-56742", "SENSOR TEMPERATURA NTC 20K", "STOCK POSITIVO", "A", 11], ["CL-44327", "FILTRO DE AR FINO", "STOCK POSITIVO", "E", 10], ["CL-16456", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "I", 15], ["CL-35656", "ISOLAMENTO TUBO 9MM", "STOCK POSITIVO", "E", 9], ["CL-89084", "TUBO COBRE 1/2", "STOCK MINIMO", "B", 12], ["CL-42565", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "G", 10], ["CL-55554", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK NEGATIVO", "A", 3], ["CL-98080", "TUBO COBRE 1/4", "STOCK POSITIVO", "H", 10], ["CL-79562", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "H", 18], ["CL-68844", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "Z-02", 3], ["CL-18108", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "D", 2], ["CL-79610", "FILTRO DE AR FINO", "STOCK POSITIVO", "I", 6], ["CL-54571", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "OUTROS", 3], ["CL-46043", "PARAFUSO AUTOROSCANTE 3.9x13", "STOCK MINIMO", "E", 17], ["CL-76496", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "B", 15], ["CL-34983", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "C", 4], ["CL-99485", "MOTOR VENTILADOR INTERIOR 35W", "STOCK MINIMO", "C", 3], ["CL-77093", "MOTOR LAMELA STEP 12V", "STOCK POSITIVO", "D", 14], ["CL-45457", "FILTRO DE AR FINO", "STOCK POSITIVO", "Z-03", 1], ["CL-78347", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "B", 9], ["CL-33562", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "J", 10], ["CL-17447", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "B", 17], ["CL-42529", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK POSITIVO", "Z-03", 2], ["CL-27139", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "A", 15], ["CL-95187", "PLACA ELETRÓNICA DISPLAY", "STOCK NEGATIVO", "G", 3], ["CL-29811", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "C", 20], ["CL-10179", "CABO INTERLIGAÇÃO 4x1.5", "STOCK POSITIVO", "A", 10], ["CL-62200", "SENSOR TEMPERATURA NTC 20K", "STOCK MINIMO", "Z-02", 3], ["CL-31062", "MOTOR LAMELA STEP 12V", "STOCK NEGATIVO", "B", 9], ["CL-52678", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "I", 7], ["CL-77237", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "I", 5], ["CL-58793", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "C", 9], ["CL-72299", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "A", 14], ["CL-12858", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "H", 19], ["CL-93409", "BUJÃO CARGA 5/16 SAE", "STOCK POSITIVO", "J", 6], ["CL-67990", "RELÉ 230V", "STOCK POSITIVO", "Z-03", 2], ["CL-91552", "BUJÃO CARGA 1/4 SAE", "STOCK MINIMO", "C", 5], ["CL-35243", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "A", 11], ["CL-10250", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "B", 4], ["CL-21947", "PRESSOSTATO ALTA 42 BAR", "STOCK POSITIVO", "E", 14], ["CL-36664", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "Z-04", 8], ["CL-28251", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "D", 1], ["CL-52965", "MOTOR LAMELA STEP 12V", "STOCK MINIMO", "J", 3], ["CL-49071", "HÉLICE VENTILADOR 400MM", "STOCK NEGATIVO", "E", 17], ["CL-81913", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "Z-01", 9], ["CL-55605", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "B", 4], ["CL-90949", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "H", 18], ["CL-77196", "LAMELA ORIENTÁVEL CINZA", "STOCK MINIMO", "E", 1], ["CL-93928", "BUJÃO CARGA 5/16 SAE", "STOCK POSITIVO", "G", 20], ["CL-69267", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "B", 15], ["CL-21130", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "Z-02", 1], ["CL-15486", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK POSITIVO", "B", 13], ["CL-83434", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "J", 19], ["CL-18484", "MOTOR LAMELA STEP 12V", "STOCK POSITIVO", "I", 11], ["CL-19012", "MOTOR VENTILADOR INTERIOR 20W", "STOCK MINIMO", "H", 3], ["CL-22021", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "A", 2], ["CL-76005", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "OUTROS", 8], ["CL-55812", "HÉLICE VENTILADOR 450MM", "STOCK NEGATIVO", "D", 4], ["CL-78578", "SENSOR TEMPERATURA NTC 10K", "STOCK MINIMO", "E", 18], ["CL-16765", "ISOLAMENTO TUBO 13MM", "STOCK MINIMO", "C", 8], ["CL-50397", "GÁS REFRIGERANTE R32 3KG", "STOCK POSITIVO", "F", 15], ["CL-27251", "GÁS REFRIGERANTE R410A 5KG", "STOCK NEGATIVO", "C", 8], ["CL-23034", "CABO INTERLIGAÇÃO 4x1.5", "STOCK POSITIVO", "J", 7], ["CL-95150", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "Z-04", 7], ["CL-91978", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK POSITIVO", "C", 2], ["CL-74202", "SUPORTE PAREDE 550MM", "STOCK POSITIVO", "I", 15], ["CL-54580", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "J", 15], ["CL-21265", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "Z-01", 9], ["CL-43175", "SENSOR TEMPERATURA NTC 20K", "STOCK MINIMO", "D", 4], ["CL-99508", "PLACA ELETRÓNICA UNIDADE EXTERIOR", "STOCK NEGATIVO", "B", 1], ["CL-66560", "SENSOR TEMPERATURA NTC 20K", "STOCK NEGATIVO", "G", 7], ["CL-99087", "PARAFUSO AUTOROSCANTE 4.2x16", "STOCK POSITIVO", "E", 4], ["CL-17952", "MOTOR VENTILADOR INTERIOR 20W", "STOCK POSITIVO", "J", 15], ["CL-33900", "MOTOR VENTILADOR EXTERIOR 40W", "STOCK POSITIVO", "Z-04", 9], ["CL-70158", "TUBO COBRE 3/8", "STOCK POSITIVO", "H", 9], ["CL-70411", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "Z-01", 9], ["CL-46331", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "H", 17], ["CL-65642", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "D", 19], ["CL-46127", "FUSÍVEL CERÂMICO 5A", "STOCK POSITIVO", "J", 3], ["CL-77847", "HÉLICE VENTILADOR 450MM", "STOCK POSITIVO", "A", 9], ["CL-49577", "TUBO COBRE 1/2", "STOCK POSITIVO", "G", 11], ["CL-64660", "RELÉ 12V", "STOCK MINIMO", "OUTROS", 3], ["CL-36661", "BOBINA VÁLVULA 4 VIAS 230V", "STOCK POSITIVO", "H", 3], ["CL-43008", "CONDENSADOR ARRANQUE 35UF", "STOCK POSITIVO", "J", 11], ["CL-72733", "HÉLICE VENTILADOR 400MM", "STOCK MINIMO", "Z-01", 4], ["CL-49520", "CABO INTERLIGAÇÃO 5x2.5", "STOCK NEGATIVO", "F", 8], ["CL-97087", "MOTOR LAMELA SÍNCRONO", "STOCK POSITIVO", "E", 10], ["CL-35704", "BUJÃO CARGA 5/16 SAE", "STOCK MINIMO", "D", 2], ["CL-74132", "PLACA ELETRÓNICA DISPLAY", "STOCK POSITIVO", "B", 17], ["CL-28554", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "I", 2], ["CL-35219", "BOMBA CONDENSADOS CALHA", "STOCK POSITIVO", "OUTROS", 2], ["CL-48411", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "E", 15], ["CL-83049", "BOMBA CONDENSADOS MINI", "STOCK POSITIVO", "Z-02", 2], ["CL-62175", "MOTOR VENTILADOR EXTERIOR 60W", "STOCK POSITIVO", "Z-04", 1], ["CL-45248", "COMANDO À DISTÂNCIA MODELO K1", "STOCK MINIMO", "E", 3], ["CL-21073", "VÁLVULA EXPANSÃO ELETRÓNICA", "STOCK POSITIVO", "I", 10], ["CL-78467", "SUPORTE PAREDE 550MM", "STOCK NEGATIVO", "Z-04", 2], ["CL-60296", "BUJÃO CARGA 1/4 SAE", "STOCK POSITIVO", "D", 10], ["CL-54833", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "A", 3], ["CL-47959", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "J", 10], ["CL-78838", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK POSITIVO", "H", 10], ["CL-56744", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "G", 3], ["CL-36898", "RELÉ 12V", "STOCK POSITIVO", "D", 8], ["CL-13389", "GÁS REFRIGERANTE R410A 5KG", "STOCK MINIMO", "B", 7], ["CL-66105", "ISOLAMENTO TUBO 13MM", "STOCK POSITIVO", "E", 4], ["CL-73417", "HÉLICE VENTILADOR 400MM", "STOCK POSITIVO", "Z-03", 5], ["CL-62473", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "Z-04", 6], ["CL-42040", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "D", 12], ["CL-32382", "BOMBA CONDENSADOS MINI", "STOCK POSITIVO", "E", 9], ["CL-80149", "PLACA ELETRÓNICA DISPLAY", "STOCK POSITIVO", "H", 9], ["CL-20154", "TUBO COBRE 1/4", "STOCK POSITIVO", "E", 20], ["CL-61571", "RELÉ 12V", "STOCK POSITIVO", "OUTROS", 3], ["CL-93419", "GÁS REFRIGERANTE R410A 5KG", "STOCK POSITIVO", "F", 17], ["CL-26981", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "E", 13], ["CL-80984", "HÉLICE VENTILADOR 400MM", "STOCK POSITIVO", "D", 20], ["CL-34000", "CONDENSADOR ARRANQUE 45UF", "STOCK POSITIVO", "C", 6], ["CL-17812", "COMPRESSOR ROTATIVO 12000 BTU", "STOCK POSITIVO", "I", 14], ["CL-88707", "LAMELA ORIENTÁVEL CINZA", "STOCK NEGATIVO", "B", 12], ["CL-29772", "COMPRESSOR ROTATIVO 9000 BTU", "STOCK POSITIVO", "OUTROS", 2], ["CL-85796", "LAMELA ORIENTÁVEL BRANCA", "STOCK POSITIVO", "Z-03", 4], ["CL-15663", "FILTRO DE AR FINO", "STOCK POSITIVO", "B", 6], ["CL-35300", "FUSÍVEL CERÂMICO 3.15A", "STOCK POSITIVO", "H", 1], ["CL-44194", "CABO INTERLIGAÇÃO 5x2.5", "STOCK POSITIVO", "A", 18], ["CL-34315", "RELÉ 230V", "STOCK POSITIVO", "H", 2], ["CL-11513", "COMANDO À DISTÂNCIA MODELO K1", "STOCK POSITIVO", "E", 20], ["CL-36553", "SENSOR TEMPERATURA NTC 10K", "STOCK MINIMO", "Z-01", 7], ["CL-95566", "BOMBA CONDENSADOS MINI", "STOCK POSITIVO", "E", 16], ["CL-15701", "BUJÃO CARGA 5/16 SAE", "STOCK NEGATIVO", "A", 20], ["CL-29577", "COMANDO À DISTÂNCIA UNIVERSAL", "STOCK POSITIVO", "H", 11], ["CL-89817", "COMPRESSOR ROTATIVO 18000 BTU", "STOCK NEGATIVO", "Z-04", 3], ["CL-15290", "LAMELA ORIENTÁVEL CINZA", "STOCK MINIMO", "A", 7], ["CL-70963", "RELÉ 12V", "STOCK POSITIVO", "E", 4], ["CL-60926", "CONDENSADOR ARRANQUE 2.5UF", "STOCK POSITIVO", "H", 6], ["CL-99434", "SENSOR TEMPERATURA NTC 5K", "STOCK POSITIVO", "B", 18], ["CL-77703", "TUBO COBRE 1/4", "STOCK POSITIVO", "B", 18], ["CL-20561", "MOTOR VENTILADOR INTERIOR 35W", "STOCK POSITIVO", "E", 5], ["CL-88567", "BOBINA VÁLVULA 4 VIAS 230V", "STOCK POSITIVO", "A", 11], ["CL-12416", "FILTRO DE AR CARVÃO ATIVO", "STOCK POSITIVO", "D", 17], ["CL-10474", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "I", 11], ["CL-58064", "HÉLICE VENTILADOR 400MM", "STOCK MINIMO", "D", 18], ["CL-26772", "CABO INTERLIGAÇÃO 4x1.5", "STOCK POSITIVO", "G", 4], ["CL-33980", "VÁLVULA EXPANSÃO TERMOSTÁTICA", "STOCK POSITIVO", "H", 9], ["CL-28856", "PLACA ELETRÓNICA UNIDADE INTERIOR", "STOCK POSITIVO", "Z-01", 5]];
+
+let inventory = [];
+
+async function seedIfEmpty(){
+  try {
+    const snap = await getDocs(pecasCol);
+    if(!snap.empty) return;
+    toast('Carregando base inicial no banco de dados...');
+    const CHUNK = 450;
+    for(let i=0; i<RAW_DATA.length; i+=CHUNK){
+      const batch = writeBatch(db);
+      RAW_DATA.slice(i, i+CHUNK).forEach(r=>{
+        const ref = doc(pecasCol);
+        batch.set(ref, { codigo: r[0], desc: r[1], estoque: r[2], rack: r[3], nivel: r[4] });
+      });
+      await batch.commit();
+    }
+    toast('Base inicial carregada.');
+  } catch(err){
+    console.error('Erro ao carregar base inicial:', err);
+    toast('Erro ao carregar base inicial no banco.');
+  }
+}
+
+async function fixMissingLocations(){
+  try {
+    const snap = await getDocs(pecasCol);
+    const semLocal = snap.docs.filter(d => !d.data().rack);
+    if(semLocal.length === 0) return;
+    const CHUNK = 450;
+    for(let i=0; i<semLocal.length; i+=CHUNK){
+      const batch = writeBatch(db);
+      semLocal.slice(i, i+CHUNK).forEach(d=>{
+        batch.update(doc(db, 'pecas', d.id), { rack: NO_LOCATION });
+      });
+      await batch.commit();
+    }
+    toast(`${semLocal.length} peça(s) marcada(s) como "Sem localização".`);
+  } catch(err){
+    console.error('Erro ao corrigir peças sem localização:', err);
+  }
+}
+
+onSnapshot(pecasCol, (snapshot) => {
+  inventory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderCadTable();
+  renderStatsBar();
+  buildRackShelvesView();
+  const searchInput = document.getElementById('search-input');
+  if(searchInput && searchInput.value.trim()) runSearch();
+  if(lastParsedAprov){
+    aprovGroups = buildAprovGroups(lastParsedAprov);
+    populateAprovFilter();
+    renderAprovGroups();
+  }
+}, (err) => {
+  console.error('Erro ao sincronizar com o Firestore:', err);
+  toast('Erro de conexão com o banco de dados.');
+});
+
+onSnapshot(sapStatusDoc, (snap) => {
+  const data = snap.exists() ? snap.data() : null;
+  renderSapStatus(data ? data.lastUpdate : null);
+}, (err) => {
+  console.error('Erro ao sincronizar status do SAP:', err);
+});
+
+seedIfEmpty().then(fixMissingLocations);
+
+/* ---------------- helpers ---------------- */
+function norm(s){ return (s||"").toString().trim().toUpperCase(); }
+
+function estoqueBadge(estoque){
+  const e = norm(estoque);
+  if(e === "STOCK POSITIVO") return {cls:"badge-green", label:"Stock Positivo"};
+  if(e === "STOCK NEGATIVO") return {cls:"badge-red", label:"Stock Negativo"};
+  if(e === "STOCK MINIMO") return {cls:"badge-orange", label:"Stock Mínimo"};
+  return {cls:"badge-grey", label:e || "—"};
+}
+
+const SAP_ALERT_DAYS = 15;
+
+function renderSapStatus(lastUpdateISO){
+  const label = document.getElementById('sap-last-update');
+  const banner = document.getElementById('sap-alert-banner');
+  if(!label || !banner) return;
+
+  if(!lastUpdateISO){
+    label.textContent = 'Stock ainda não foi atualizado via SAP nesta base.';
+    banner.style.display = 'none';
+    return;
+  }
+
+  const last = new Date(lastUpdateISO);
+  const dias = Math.floor((Date.now() - last.getTime()) / (1000*60*60*24));
+  const dataFmt = last.toLocaleDateString('pt-PT');
+  const horaFmt = last.toLocaleTimeString('pt-PT', { hour:'2-digit', minute:'2-digit' });
+  const diasTxt = dias <= 0 ? 'hoje' : (dias === 1 ? 'há 1 dia' : `há ${dias} dias`);
+  label.textContent = `Última atualização via SAP: ${dataFmt} às ${horaFmt} (${diasTxt})`;
+
+  if(dias >= SAP_ALERT_DAYS){
+    banner.style.display = 'flex';
+    banner.innerHTML = `⚠️ Já se passaram ${dias} dias desde a última atualização de stock via SAP. Considere importar um relatório novo.`;
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function renderStatsBar(){
+  const el = document.getElementById('stats-bar');
+  if(!el) return;
+  let pos=0, min=0, neg=0, semLocal=0;
+  inventory.forEach(it=>{
+    const e = norm(it.estoque);
+    if(e === 'STOCK POSITIVO') pos++;
+    else if(e === 'STOCK MINIMO') min++;
+    else if(e === 'STOCK NEGATIVO') neg++;
+    const rn = norm(it.rack);
+    if(!rn || rn === NO_LOCATION) semLocal++;
+  });
+  el.innerHTML = `
+    <div class="stat-chip total" data-filter="TOTAL"><div class="stat-num">${inventory.length}</div><div class="stat-label">Total cadastrado</div></div>
+    <div class="stat-chip positivo" data-filter="STOCK POSITIVO"><div class="stat-num">${pos}</div><div class="stat-label">Stock Positivo</div></div>
+    <div class="stat-chip minimo" data-filter="STOCK MINIMO"><div class="stat-num">${min}</div><div class="stat-label">Stock Mínimo</div></div>
+    <div class="stat-chip negativo" data-filter="STOCK NEGATIVO"><div class="stat-num">${neg}</div><div class="stat-label">Stock Negativo</div></div>
+    <div class="stat-chip sem-local" data-filter="SEM_LOCAL"><div class="stat-num">${semLocal}</div><div class="stat-label">Sem localização</div></div>
+  `;
+}
+
+function isSpecialRack(rack){
+  return SPECIAL_LOCATIONS.some(s => s.code === norm(rack));
+}
+
+function findMatches(query){
+  const q = norm(query);
+  if(!q) return [];
+  let matches = inventory.filter(it => norm(it.codigo) === q);
+  if(matches.length === 0){
+    matches = inventory.filter(it => norm(it.codigo).includes(q) || norm(it.desc).includes(q));
+  }
+  return matches;
+}
+
+function toast(msg, duration){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(()=> t.classList.remove('show'), duration || 2200);
+}
+
+/* ---------------- tabs ---------------- */
+document.getElementById('tabs').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.tab-btn');
+  if(!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const view = btn.dataset.view;
+  document.getElementById('view-mapa').classList.toggle('active', view==='mapa');
+  document.getElementById('view-cadastro').classList.toggle('active', view==='cadastro');
+  document.getElementById('view-aprov').classList.toggle('active', view==='aprov');
+  if(view==='cadastro') renderCadTable();
+});
+
+/* ---------------- rack grid render ---------------- */
+function buildSpecialSkeleton(){
+  const wrap = document.getElementById('special-grid');
+  wrap.innerHTML = SPECIAL_LOCATIONS.map(s => `
+    <div class="special-chip" data-code="${s.code}">
+      <span class="code">${s.code}</span>
+      <span class="name">${s.name}</span>
+      <span class="level" data-role="level"></span>
+    </div>
+  `).join('');
+}
+
+function escapeAttr(s){
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+}
+
+function buildRackShelvesView(){
+  const wrap = document.getElementById('rack-view-prateleiras');
+  if(!wrap) return;
+  wrap.innerHTML = RACK_LETTERS.map(l=>{
+    const ocupados = new Set();
+    inventory.forEach(it=>{
+      if(norm(it.rack) !== l) return;
+      if(it.nivel) ocupados.add(Number(it.nivel));
+    });
+    const bands = LEVELS.map(lvl=>{
+      const cls = ocupados.has(lvl) ? 'shelf-band occupied' : 'shelf-band';
+      return `<div class="${cls}" data-rack="${l}" data-level="${lvl}"></div>`;
+    }).join('');
+    return `<div class="shelf-tower-wrap" data-rack="${l}">
+      <div class="shelf-tower-label">${l}</div>
+      <div class="shelf-tower">${bands}</div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('rack-view-prateleiras').addEventListener('click', (e)=>{
+  const band = e.target.closest('.shelf-band.shelf-hit');
+  if(!band) return;
+  const info = band.dataset.tapInfo;
+  if(info) toast(info, 4500);
+});
+
+function clearHighlights(){
+  document.querySelectorAll('.tower-hit').forEach(el=>el.classList.remove('tower-hit'));
+  document.querySelectorAll('.shelf-hit').forEach(el=>{
+    el.classList.remove('shelf-hit');
+    el.removeAttribute('title');
+    delete el.dataset.tapInfo;
+  });
+  document.querySelectorAll('.special-chip.hit').forEach(el=>{
+    el.classList.remove('hit');
+    const lvl = el.querySelector('[data-role="level"]');
+    if(lvl) lvl.textContent = '';
+  });
+}
+
+function highlightLocations(matches){
+  clearHighlights();
+  const bandTexts = new Map();
+  matches.forEach(m => {
+    const rack = norm(m.rack);
+    if(isSpecialRack(rack)){
+      const chip = document.querySelector(`.special-chip[data-code="${rack}"]`);
+      if(chip){
+        chip.classList.add('hit');
+        const lvl = chip.querySelector('[data-role="level"]');
+        if(lvl) lvl.textContent = m.nivel ? `Nível ${m.nivel}` : '';
+      }
+      return;
+    }
+    if(!RACK_LETTERS.includes(rack)) return;
+    const tower = document.querySelector(`.shelf-tower-wrap[data-rack="${rack}"]`);
+    if(tower) tower.classList.add('tower-hit');
+    if(m.nivel && LEVELS.includes(Number(m.nivel))){
+      const band = document.querySelector(`.shelf-band[data-rack="${rack}"][data-level="${m.nivel}"]`);
+      if(band){
+        band.classList.add('shelf-hit');
+        if(!bandTexts.has(band)) bandTexts.set(band, []);
+        bandTexts.get(band).push(`${m.codigo} — ${m.desc}`);
+      }
+    }
+  });
+  bandTexts.forEach((linhas, band)=>{
+    band.title = escapeAttr(linhas.join('\n'));
+    band.dataset.tapInfo = linhas.join('  •  ');
+  });
+}
+
+/* ---------------- search + info panel ---------------- */
+function renderInfo(matches, queryRaw){
+  const badge = document.getElementById('status-badge');
+  const desc = document.getElementById('info-desc');
+  const codigoEl = document.getElementById('info-codigo');
+  const rackEl = document.getElementById('info-rack');
+  const nivelEl = document.getElementById('info-nivel');
+  const callout = document.getElementById('location-callout');
+  const multiList = document.getElementById('multi-loc-list');
+  multiList.innerHTML = '';
+
+  if(!queryRaw){
+    badge.className = 'badge badge-grey'; badge.textContent = '—';
+    desc.textContent = 'Digite um código acima para localizar uma peça no estoque.';
+    codigoEl.textContent = '—'; rackEl.textContent = '—'; nivelEl.textContent = '—';
+    callout.className = 'location-callout'; callout.textContent = 'Aguardando busca';
+    clearHighlights();
+    return;
+  }
+
+  if(matches.length === 0){
+    badge.className = 'badge badge-grey'; badge.textContent = 'Não encontrado';
+    desc.textContent = 'CÓDIGO NÃO ENCONTRADO';
+    codigoEl.textContent = '-'; rackEl.textContent = '-'; nivelEl.textContent = '-';
+    callout.className = 'location-callout'; callout.textContent = 'CÓDIGO NÃO ENCONTRADO';
+    clearHighlights();
+    return;
+  }
+
+  const first = matches[0];
+  const b = estoqueBadge(first.estoque);
+  badge.className = 'badge ' + b.cls; badge.textContent = b.label;
+  desc.textContent = first.desc || '—';
+  codigoEl.textContent = first.codigo;
+
+  const rackNorm = norm(first.rack);
+  if(!rackNorm || rackNorm === NO_LOCATION){
+    rackEl.textContent = 'Sem localização';
+    nivelEl.textContent = '—';
+  } else if(isSpecialRack(rackNorm)){
+    const special = SPECIAL_LOCATIONS.find(s=>s.code===rackNorm);
+    rackEl.textContent = special ? special.name : rackNorm;
+    nivelEl.textContent = first.nivel || '—';
+  } else {
+    rackEl.textContent = rackNorm || '-';
+    nivelEl.textContent = first.nivel || '-';
+  }
+
+  if(matches.length === 1){
+    callout.className = 'location-callout hit';
+    if(!rackNorm || rackNorm === NO_LOCATION){
+      callout.textContent = 'LOCALIZAÇÃO AINDA NÃO DEFINIDA';
+    } else if(isSpecialRack(rackNorm)){
+      const special = SPECIAL_LOCATIONS.find(s=>s.code===rackNorm);
+      const nome = special ? special.name.toUpperCase() : rackNorm;
+      callout.textContent = first.nivel ? `${nome}  •  NÍVEL ${first.nivel}` : nome;
+    } else {
+      callout.textContent = `RACK ${rackNorm}  •  NÍVEL ${first.nivel || '-'}`;
+    }
+  } else {
+    callout.className = 'location-callout hit';
+    callout.textContent = `${matches.length} LOCALIZAÇÕES ENCONTRADAS`;
+    multiList.innerHTML = matches.map(m=>{
+      const rn = norm(m.rack);
+      if(!rn || rn === NO_LOCATION){
+        return `<div class="multi-loc-item">${m.codigo} — Sem localização</div>`;
+      }
+      if(isSpecialRack(rn)){
+        const special = SPECIAL_LOCATIONS.find(s=>s.code===rn);
+        const nome = special ? special.name : rn;
+        return `<div class="multi-loc-item">${m.codigo} — ${nome}${m.nivel ? ' · Nível ' + m.nivel : ''}</div>`;
+      }
+      return `<div class="multi-loc-item">${m.codigo} — RACK ${rn} · NÍVEL ${m.nivel || '-'}</div>`;
+    }).join('');
+  }
+
+  highlightLocations(matches);
+}
+
+function runSearch(){
+  const q = document.getElementById('search-input').value;
+  const matches = findMatches(q);
+  renderInfo(matches, q.trim());
+  hideSuggestions();
+}
+
+let suggestSelIdx = -1;
+function updateSuggestions(){
+  const q = norm(document.getElementById('search-input').value);
+  const list = document.getElementById('suggest-list');
+  suggestSelIdx = -1;
+  if(!q || q.length < 2){ list.classList.remove('show'); list.innerHTML=''; return; }
+  const found = inventory.filter(it => norm(it.codigo).includes(q) || norm(it.desc).includes(q)).slice(0, 8);
+  if(found.length === 0){ list.classList.remove('show'); list.innerHTML=''; return; }
+  list.innerHTML = found.map(it => `<div class="suggest-item" data-code="${it.codigo}"><span class="suggest-code">${it.codigo}</span><span class="suggest-desc">${it.desc}</span></div>`).join('');
+  list.classList.add('show');
+}
+function hideSuggestions(){
+  const list = document.getElementById('suggest-list');
+  list.classList.remove('show'); list.innerHTML=''; suggestSelIdx=-1;
+}
+
+document.getElementById('search-input').addEventListener('input', updateSuggestions);
+document.getElementById('search-input').addEventListener('keydown', (e)=>{
+  const list = document.getElementById('suggest-list');
+  const items = list.querySelectorAll('.suggest-item');
+  if(e.key === 'ArrowDown' && items.length){
+    e.preventDefault();
+    suggestSelIdx = Math.min(suggestSelIdx+1, items.length-1);
+    items.forEach((it,i)=>it.classList.toggle('hi', i===suggestSelIdx));
+  } else if(e.key === 'ArrowUp' && items.length){
+    e.preventDefault();
+    suggestSelIdx = Math.max(suggestSelIdx-1, 0);
+    items.forEach((it,i)=>it.classList.toggle('hi', i===suggestSelIdx));
+  } else if(e.key === 'Enter'){
+    if(suggestSelIdx >= 0 && items[suggestSelIdx]){
+      document.getElementById('search-input').value = items[suggestSelIdx].dataset.code;
+    }
+    runSearch();
+  } else if(e.key === 'Escape'){
+    hideSuggestions();
+  }
+});
+document.getElementById('suggest-list').addEventListener('click', (e)=>{
+  const item = e.target.closest('.suggest-item');
+  if(!item) return;
+  document.getElementById('search-input').value = item.dataset.code;
+  runSearch();
+});
+document.getElementById('search-btn').addEventListener('click', runSearch);
+document.addEventListener('click', (e)=>{
+  if(!e.target.closest('.search-row')) hideSuggestions();
+});
+document.getElementById('special-grid').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.special-chip');
+  if(!chip) return;
+  const code = chip.dataset.code;
+  document.querySelector('.tab-btn[data-view="cadastro"]').click();
+  document.getElementById('cad-search').value = '';
+  document.getElementById('cad-filter-rack').value = code;
+  document.getElementById('cad-filter-estoque').value = '';
+  cadPage = 1;
+  renderCadTable();
+  toast('Mostrando peças em ' + code);
+});
+
+/* ---------------- CADASTRO view ---------------- */
+const PAGE_SIZE = 25;
+let cadPage = 1;
+let editingId = null;
+let filtroArmarios = false;
+let filtroDuplicados = false;
+
+function getDuplicateCodigos(){
+  const counts = new Map();
+  inventory.forEach(it=>{
+    const key = norm(it.codigo);
+    counts.set(key, (counts.get(key)||0)+1);
+  });
+  return new Set([...counts.entries()].filter(([,c])=>c>1).map(([k])=>k));
+}
+
+function populateRackFilterOptions(){
+  const sel = document.getElementById('cad-filter-rack');
+  const opts = [...RACK_LETTERS, ...SPECIAL_LOCATIONS.map(s=>s.code), NO_LOCATION];
+  sel.innerHTML = '<option value="">Todos os racks</option>' + opts.map(r=>{
+    const label = r === NO_LOCATION ? 'Sem localização' : r;
+    return `<option value="${r}">${label}</option>`;
+  }).join('');
+
+  const fRack = document.getElementById('f-rack');
+  fRack.innerHTML = opts.map(r=>{
+    const special = SPECIAL_LOCATIONS.find(s=>s.code===r);
+    const label = r === NO_LOCATION ? 'Sem localização' : (special ? r + ' — ' + special.name : r);
+    return `<option value="${r}">${label}</option>`;
+  }).join('');
+}
+
+function getCadFiltered(){
+  const q = norm(document.getElementById('cad-search').value);
+  const rackFilter = document.getElementById('cad-filter-rack').value;
+  const estFilter = document.getElementById('cad-filter-estoque').value;
+  const dupCodigos = filtroDuplicados ? getDuplicateCodigos() : null;
+  let result = inventory.filter(it=>{
+    if(q && !(norm(it.codigo).includes(q) || norm(it.desc).includes(q))) return false;
+    if(rackFilter && norm(it.rack) !== rackFilter) return false;
+    if(estFilter && norm(it.estoque) !== norm(estFilter)) return false;
+    if(filtroArmarios && !isSpecialRack(norm(it.rack))) return false;
+    if(dupCodigos && !dupCodigos.has(norm(it.codigo))) return false;
+    return true;
+  });
+  if(filtroDuplicados){
+    result = result.slice().sort((a,b)=> norm(a.codigo).localeCompare(norm(b.codigo), 'pt'));
+  }
+  return result;
+}
+
+function locationLabel(it){
+  const rn = norm(it.rack);
+  if(!rn || rn === NO_LOCATION) return 'Sem localização';
+  const special = SPECIAL_LOCATIONS.find(s=>s.code===rn);
+  if(special) return it.nivel ? `${special.code} / ${it.nivel}` : special.code;
+  return `${rn} / ${it.nivel || '-'}`;
+}
+
+function renderCadTable(){
+  const filtered = getCadFiltered();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  cadPage = Math.min(cadPage, totalPages);
+  const start = (cadPage-1)*PAGE_SIZE;
+  const pageItems = filtered.slice(start, start+PAGE_SIZE);
+
+  document.getElementById('cad-stats').innerHTML = `<b>${filtered.length}</b> peça(s) encontrada(s) de <b>${inventory.length}</b> cadastradas.`;
+
+  const tbody = document.getElementById('cad-tbody');
+  if(pageItems.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">Nenhuma peça encontrada com esses filtros.</div></td></tr>`;
+  } else {
+    tbody.innerHTML = pageItems.map(it=>{
+      const b = estoqueBadge(it.estoque);
+      return `<tr>
+        <td class="cad-code">${it.codigo}</td>
+        <td class="cad-desc">${it.desc}</td>
+        <td><span class="badge ${b.cls}">${b.label}</span></td>
+        <td class="cad-loc">${locationLabel(it)}</td>
+        <td>
+          <div class="cad-actions">
+            <button class="icon-btn" data-action="edit" data-id="${it.id}" title="Editar">✎</button>
+            <button class="icon-btn danger" data-action="delete" data-id="${it.id}" title="Excluir">✕</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  const pag = document.getElementById('cad-pagination');
+  pag.innerHTML = `
+    <span>Página ${cadPage} de ${totalPages}</span>
+    <div class="pg-btns">
+      <button id="pg-prev" ${cadPage<=1?'disabled':''}>&larr; Anterior</button>
+      <button id="pg-next" ${cadPage>=totalPages?'disabled':''}>Próxima &rarr;</button>
+    </div>`;
+  document.getElementById('pg-prev').addEventListener('click', ()=>{ cadPage--; renderCadTable(); });
+  document.getElementById('pg-next').addEventListener('click', ()=>{ cadPage++; renderCadTable(); });
+}
+
+document.getElementById('cad-search').addEventListener('input', ()=>{ cadPage=1; renderCadTable(); });
+document.getElementById('cad-filter-rack').addEventListener('change', ()=>{ cadPage=1; renderCadTable(); });
+document.getElementById('cad-filter-estoque').addEventListener('change', ()=>{ cadPage=1; renderCadTable(); });
+
+document.getElementById('cad-filter-armarios-btn').addEventListener('click', (e)=>{
+  filtroArmarios = !filtroArmarios;
+  e.currentTarget.classList.toggle('active', filtroArmarios);
+  if(filtroArmarios) document.getElementById('cad-filter-rack').value = '';
+  cadPage = 1;
+  renderCadTable();
+});
+
+document.getElementById('cad-filter-duplicados-btn').addEventListener('click', (e)=>{
+  filtroDuplicados = !filtroDuplicados;
+  e.currentTarget.classList.toggle('active', filtroDuplicados);
+  cadPage = 1;
+  renderCadTable();
+});
+
+const EDIT_PIN = '9999';
+function checkPin(){
+  return new Promise(resolve => {
+    const overlay = document.getElementById('pin-modal-overlay');
+    const input = document.getElementById('pin-input');
+    const confirmBtn = document.getElementById('pin-confirm-btn');
+    const cancelBtn = document.getElementById('pin-cancel-btn');
+    input.value = '';
+    overlay.classList.add('show');
+    setTimeout(()=>input.focus(), 30);
+
+    function cleanup(){
+      overlay.classList.remove('show');
+      confirmBtn.removeEventListener('click', onConfirm);
+      cancelBtn.removeEventListener('click', onCancel);
+      input.removeEventListener('keydown', onKeydown);
+      overlay.removeEventListener('click', onOverlayClick);
+    }
+    function onConfirm(){
+      const val = input.value.trim();
+      cleanup();
+      if(val !== EDIT_PIN){
+        toast('PIN incorreto.');
+        resolve(false);
+      } else {
+        resolve(true);
+      }
+    }
+    function onCancel(){
+      cleanup();
+      resolve(false);
+    }
+    function onKeydown(e){
+      if(e.key === 'Enter') onConfirm();
+      if(e.key === 'Escape') onCancel();
+    }
+    function onOverlayClick(e){
+      if(e.target === overlay) onCancel();
+    }
+    confirmBtn.addEventListener('click', onConfirm);
+    cancelBtn.addEventListener('click', onCancel);
+    input.addEventListener('keydown', onKeydown);
+    overlay.addEventListener('click', onOverlayClick);
+  });
+}
+
+document.getElementById('cad-tbody').addEventListener('click', async (e)=>{
+  const btn = e.target.closest('.icon-btn');
+  if(!btn) return;
+  const id = btn.dataset.id;
+  if(btn.dataset.action === 'edit'){
+    if(!(await checkPin())) return;
+    openModal(id);
+  }
+  if(btn.dataset.action === 'delete'){
+    if(!(await checkPin())) return;
+    deleteItem(id);
+  }
+});
+
+async function deleteItem(id){
+  const item = inventory.find(i=>i.id===id);
+  if(!item) return;
+  if(!confirm(`Excluir a peça "${item.codigo}"?`)) return;
+  try {
+    await deleteDoc(doc(db, 'pecas', id));
+    toast('Peça excluída.');
+  } catch(err){
+    console.error('Erro ao excluir peça:', err);
+    toast('Erro ao excluir. Tente novamente.');
+  }
+}
+
+/* ---------------- modal ---------------- */
+function openModal(id){
+  editingId = id ?? null;
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('item-form').reset();
+  document.querySelectorAll('.field-error').forEach(e=>e.classList.remove('show'));
+
+  if(editingId !== null){
+    const item = inventory.find(i=>i.id===editingId);
+    document.getElementById('modal-title').textContent = 'Editar peça';
+    document.getElementById('f-codigo').value = item.codigo;
+    document.getElementById('f-desc').value = item.desc;
+    document.getElementById('f-estoque').value = item.estoque || 'STOCK POSITIVO';
+    document.getElementById('f-rack').value = norm(item.rack) || 'A';
+    document.getElementById('f-nivel').value = item.nivel || '';
+  } else {
+    document.getElementById('modal-title').textContent = 'Nova peça';
+    document.getElementById('f-rack').value = 'A';
+  }
+  overlay.classList.add('show');
+  document.getElementById('f-codigo').focus();
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('show');
+  editingId = null;
+}
+document.getElementById('cad-new-btn').addEventListener('click', async ()=>{
+  if(!(await checkPin())) return;
+  openModal(null);
+});
+document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'modal-overlay') closeModal();
+});
+
+document.getElementById('item-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const codigo = document.getElementById('f-codigo').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const estoque = document.getElementById('f-estoque').value;
+  const rack = document.getElementById('f-rack').value;
+  const nivelRaw = document.getElementById('f-nivel').value;
+  const nivel = nivelRaw ? Number(nivelRaw) : null;
+
+  let ok = true;
+  if(!codigo){ document.getElementById('err-codigo').classList.add('show'); ok=false; }
+  else document.getElementById('err-codigo').classList.remove('show');
+  if(!desc){ document.getElementById('err-desc').classList.add('show'); ok=false; }
+  else document.getElementById('err-desc').classList.remove('show');
+  if(!ok) return;
+
+  const data = {codigo, desc, estoque, rack, nivel};
+  const saveBtn = document.getElementById('modal-save-btn');
+  saveBtn.disabled = true;
+  try {
+    if(editingId !== null){
+      await updateDoc(doc(db, 'pecas', editingId), data);
+      toast('Peça atualizada.');
+    } else {
+      await addDoc(pecasCol, data);
+      toast('Peça cadastrada.');
+    }
+    closeModal();
+  } catch(err){
+    console.error('Erro ao salvar peça:', err);
+    toast('Erro ao salvar. Tente novamente.');
+  } finally {
+    saveBtn.disabled = false;
+  }
+});
+
+/* ---------------- export ---------------- */
+function downloadBlob(content, filename, type){
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+document.getElementById('export-csv-btn').addEventListener('click', ()=>{
+  const header = 'CODIGO;DESCRICAO;STOCK;RACK;NIVEL\n';
+  const rows = inventory.map(it => [it.codigo, it.desc, it.estoque, it.rack, it.nivel||''].map(v=>String(v).replace(/;/g,',')).join(';')).join('\n');
+  downloadBlob(header+rows, 'estoque_atualizado.csv', 'text/csv');
+});
+
+/* ---------------- importação do relatório SAP ---------------- */
+function statusFromQuantidade(qtd){
+  if(qtd >= 2) return 'STOCK POSITIVO';
+  if(qtd === 1) return 'STOCK MINIMO';
+  return 'STOCK NEGATIVO';
+}
+
+function parseSapSheet(rows){
+  // Procura a linha de cabeçalho (tem uma célula normalizada "CODIGO")
+  let headerRow = -1, colCodigo = -1, colDesc = -1, colQtd = -1;
+  for(let r=0; r<rows.length; r++){
+    const row = rows[r] || [];
+    const idxCodigo = row.findIndex(v => norm(v) === 'CODIGO');
+    if(idxCodigo !== -1){
+      headerRow = r;
+      colCodigo = idxCodigo;
+      colDesc = row.findIndex(v => norm(v).startsWith('DESCRI'));
+      colQtd = row.findIndex(v => norm(v).startsWith('QUANTID'));
+      break;
+    }
+  }
+  if(headerRow === -1) throw new Error('Não encontrei a coluna "codigo" no arquivo.');
+
+  const sapMap = new Map(); // codigo normalizado -> {codigo, desc, qtd}
+  for(let r=headerRow+1; r<rows.length; r++){
+    const row = rows[r] || [];
+    const codigoRaw = row[colCodigo];
+    if(codigoRaw === undefined || codigoRaw === null || String(codigoRaw).trim() === '') continue;
+    const codigoNorm = norm(codigoRaw);
+    const desc = colDesc !== -1 ? (row[colDesc] || '') : '';
+    const qtdRaw = colQtd !== -1 ? row[colQtd] : 0;
+    const qtd = Number(qtdRaw) || 0;
+    sapMap.set(codigoNorm, { codigo: String(codigoRaw).trim(), desc: String(desc).trim(), qtd });
+  }
+  return sapMap;
+}
+
+async function aplicarRelatorioSAP(sapMap){
+  const snap = await getDocs(pecasCol);
+  const existentesPorCodigo = new Map(); // codigo normalizado -> [doc,...]
+  snap.docs.forEach(d=>{
+    const data = d.data();
+    const key = norm(data.codigo);
+    if(!existentesPorCodigo.has(key)) existentesPorCodigo.set(key, []);
+    existentesPorCodigo.get(key).push({ id: d.id, ...data });
+  });
+
+  const ops = []; // {type:'update'|'add', ...}
+
+  // 1) peças já cadastradas: atualizar conforme o SAP, ou zerar se não vier no relatório
+  for(const [codigoNorm, docs] of existentesPorCodigo){
+    const sapItem = sapMap.get(codigoNorm);
+    const novoStatus = sapItem ? statusFromQuantidade(sapItem.qtd) : 'STOCK NEGATIVO';
+    docs.forEach(d=>{
+      if(norm(d.estoque) !== novoStatus){
+        ops.push({ type:'update', id: d.id, data: { estoque: novoStatus } });
+      }
+    });
+  }
+
+  // 2) códigos do SAP que ainda não existem no mapa: cadastrar sem rack/nível
+  let novos = 0;
+  for(const [codigoNorm, sapItem] of sapMap){
+    if(!existentesPorCodigo.has(codigoNorm)){
+      ops.push({ type:'add', data: {
+        codigo: sapItem.codigo,
+        desc: sapItem.desc || '',
+        estoque: statusFromQuantidade(sapItem.qtd),
+        rack: NO_LOCATION,
+        nivel: null
+      }});
+      novos++;
+    }
+  }
+
+  // grava em lotes de até 450 operações
+  const CHUNK = 450;
+  for(let i=0; i<ops.length; i+=CHUNK){
+    const batch = writeBatch(db);
+    ops.slice(i, i+CHUNK).forEach(op=>{
+      if(op.type === 'update'){
+        batch.update(doc(db, 'pecas', op.id), op.data);
+      } else {
+        batch.set(doc(pecasCol), op.data);
+      }
+    });
+    await batch.commit();
+  }
+
+  return {
+    atualizadas: ops.filter(o=>o.type==='update').length,
+    novas: novos,
+    totalSap: sapMap.size
+  };
+}
+
+document.getElementById('import-sap-btn').addEventListener('click', async ()=>{
+  if(!(await checkPin())) return;
+  document.getElementById('import-sap-input').click();
+});
+
+document.getElementById('import-sap-input').addEventListener('change', async (e)=>{
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  toast('Lendo relatório SAP...');
+  try{
+    const buffer = await file.arrayBuffer();
+    const wb = XLSX.read(buffer, { type: 'array' });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+    const sapMap = parseSapSheet(rows);
+    if(sapMap.size === 0){ toast('Nenhum código encontrado no arquivo.'); return; }
+    toast(`Atualizando stock de ${sapMap.size} códigos...`);
+    const resultado = await aplicarRelatorioSAP(sapMap);
+    toast(`Pronto: ${resultado.atualizadas} atualizadas, ${resultado.novas} novas cadastradas.`);
+    try{
+      await setDoc(sapStatusDoc, { lastUpdate: new Date().toISOString() });
+    }catch(dateErr){
+      console.error('Erro ao gravar data da última atualização do SAP:', dateErr);
+      toast('Stock atualizado, mas não consegui gravar a data. Confira as regras do Firestore.');
+    }
+  }catch(err){
+    console.error('Erro ao importar relatório SAP:', err);
+    toast('Erro ao importar relatório SAP. Confira o arquivo.');
+  }
+});
+
+/* ---------------- aprovisionamento de técnicos ---------------- */
+const LOGO_DATA_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjZTgyNjFiIi8+CjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjxyZWN0IHg9IjQxIiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjM2IiByeD0iMiIvPjwvZz4KPGcgZmlsbD0iI2U4MjYxYiI+PHJlY3QgeD0iMTMiIHk9IjI1IiB3aWR0aD0iMzgiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjEzIiB5PSIzNiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMiLz48L2c+CjxyZWN0IHg9IjI5IiB5PSIyOCIgd2lkdGg9IjYiIGhlaWdodD0iOCIgZmlsbD0iI2Y1YjQwMCIvPjwvc3ZnPg==";
+
+const TECNICOS_SEED = [{"codigo": "T01", "nome": "RUI ALMEIDA (DEMO)", "dia": "Terça", "matricula": "DM-01-XX"}, {"codigo": "T02", "nome": "SARA LOPES (DEMO)", "dia": "Quarta", "matricula": "DM-02-XX"}, {"codigo": "T03", "nome": "MIGUEL TORRES (DEMO)", "dia": "Quinta", "matricula": "DM-03-XX"}, {"codigo": "T04", "nome": "INÊS FARIA (DEMO)", "dia": "Sexta", "matricula": "DM-04-XX"}, {"codigo": "T05", "nome": "HUGO PIRES (DEMO)", "dia": "Segunda", "matricula": "DM-05-XX"}, {"codigo": "T06", "nome": "CARLA MOTA (DEMO)", "dia": "Terça", "matricula": "DM-06-XX"}, {"codigo": "T07", "nome": "DIOGO NEVES (DEMO)", "dia": "Quarta", "matricula": "DM-07-XX"}, {"codigo": "T08", "nome": "PAULO REIS (DEMO)", "dia": "Quinta", "matricula": "DM-08-XX"}];
+const tecnicosCol = collection(db, 'tecnicos');
+let TECNICOS = [];
+
+async function seedTecnicosIfEmpty(){
+  try {
+    const snap = await getDocs(tecnicosCol);
+    if(!snap.empty) return;
+    const batch = writeBatch(db);
+    TECNICOS_SEED.forEach(t=>{
+      batch.set(doc(db, 'tecnicos', t.codigo), t);
+    });
+    await batch.commit();
+  } catch(err){
+    console.error('Erro ao carregar cadastro inicial de técnicos:', err);
+  }
+}
+
+onSnapshot(tecnicosCol, (snapshot) => {
+  TECNICOS = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+  if(document.getElementById('tecnico-search-input')?.value.trim()) runTecnicoSearch();
+  if(lastParsedAprov){
+    aprovGroups = buildAprovGroups(lastParsedAprov);
+    populateAprovFilter();
+    renderAprovGroups();
+  }
+}, (err) => {
+  console.error('Erro ao sincronizar técnicos:', err);
+});
+
+seedTecnicosIfEmpty();
+
+let aprovGroups = new Map(); // codigoTecnico -> {codigo,nome,dia,items:[]}
+let lastParsedAprov = null; // últimas linhas importadas do relatório, para recalcular ao vivo
+
+function parseAprovSheet(rows){
+  const header = (rows[0] || []).map(h => norm(h));
+  const idx = (test) => header.findIndex(test);
+  const colTecnico = idx(h => h.includes('DEPÓSITO') || h.includes('DEPOSITO'));
+  const colSku = idx(h => h === 'SKU');
+  const colDesc = idx(h => h.startsWith('DESCRI'));
+  const colPedido = idx(h => h.startsWith('ABASTECIMENTO') && !h.startsWith('OBS'));
+  if(colTecnico === -1 || colSku === -1 || colPedido === -1){
+    throw new Error('Não encontrei as colunas de Depósito/SKU/Abastecimento no arquivo.');
+  }
+  const out = [];
+  for(let r=1; r<rows.length; r++){
+    const row = rows[r] || [];
+    const tecnicoRaw = row[colTecnico];
+    const skuRaw = row[colSku];
+    if(!tecnicoRaw || !skuRaw) continue;
+    const tecNorm = norm(tecnicoRaw);
+    if(!/^T\d+$/.test(tecNorm)) continue;
+    const qtd = Number(row[colPedido]) || 0;
+    if(qtd <= 0) continue;
+    out.push({
+      tecnico: tecNorm,
+      codigo: String(skuRaw).trim(),
+      desc: colDesc !== -1 ? String(row[colDesc] || '').trim() : '',
+      qtd
+    });
+  }
+  return out;
+}
+
+function buildAprovGroups(parsedRows){
+  const invByCodigo = new Map();
+  inventory.forEach(it=>{
+    const key = norm(it.codigo);
+    if(!invByCodigo.has(key)) invByCodigo.set(key, []);
+    invByCodigo.get(key).push(it);
+  });
+
+  const groups = new Map();
+  parsedRows.forEach(r=>{
+    if(!groups.has(r.tecnico)){
+      const roster = TECNICOS.find(t=>t.codigo===r.tecnico);
+      groups.set(r.tecnico, {
+        codigo: r.tecnico,
+        nome: roster ? roster.nome : r.tecnico,
+        dia: roster ? roster.dia : '',
+        matricula: roster ? (roster.matricula || '') : '',
+        items: []
+      });
+    }
+    const invItems = invByCodigo.get(norm(r.codigo)) || [];
+    const localizacoes = invItems.map(it=>locationLabel(it)).filter((v,i,arr)=>arr.indexOf(v)===i);
+    groups.get(r.tecnico).items.push({
+      codigo: r.codigo,
+      desc: r.desc || (invItems[0] ? invItems[0].desc : ''),
+      qtd: r.qtd,
+      localizacao: localizacoes.length ? localizacoes.join(' + ') : null
+    });
+  });
+
+  groups.forEach(g=>{
+    g.items.sort((a,b)=> (a.localizacao||'zzz').localeCompare(b.localizacao||'zzz', 'pt'));
+  });
+
+  return groups;
+}
+
+function populateAprovFilter(){
+  const sel = document.getElementById('aprov-filter-tecnico');
+  const atual = sel.value;
+  const list = [...aprovGroups.values()].sort((a,b)=>a.codigo.localeCompare(b.codigo));
+  sel.innerHTML = '<option value="">Todos os técnicos</option>' +
+    list.map(g=>`<option value="${g.codigo}">${g.codigo} — ${g.nome}${g.matricula ? ' (' + g.matricula + ')' : ''}</option>`).join('');
+  if(atual && [...sel.options].some(o=>o.value===atual)) sel.value = atual;
+}
+
+function renderAprovGroups(){
+  const filtro = document.getElementById('aprov-filter-tecnico').value;
+  const list = [...aprovGroups.values()]
+    .filter(g => !filtro || g.codigo === filtro)
+    .sort((a,b)=>a.codigo.localeCompare(b.codigo));
+
+  const semLocalItens = [];
+  list.forEach(g=>{
+    g.items.forEach(it=>{
+      if(!it.localizacao) semLocalItens.push({ ...it, tecnicoCodigo: g.codigo, tecnicoNome: g.nome });
+    });
+  });
+  const semLocalEl = document.getElementById('aprov-sem-local');
+  if(semLocalItens.length === 0){
+    semLocalEl.style.display = 'none';
+    semLocalEl.innerHTML = '';
+  } else {
+    semLocalEl.style.display = 'block';
+    semLocalEl.innerHTML = `
+      <h3 style="font-family:var(--cond); font-size:18px; margin:0 0 8px; color:var(--red-deep);">
+        ⚠ Sem localização no mapa (${semLocalItens.length})
+      </h3>
+      <p class="search-hint" style="margin:0 0 10px;">Essas peças precisam ser localizadas e cadastradas na aba Cadastro antes de conseguirmos indicar o rack/nível.</p>
+      <div class="table-wrap">
+        <div style="overflow-x:auto;">
+          <table class="cad-table">
+            <thead><tr><th>Código</th><th>Descrição</th><th>Qtd.</th><th>Técnico</th></tr></thead>
+            <tbody>
+              ${semLocalItens.map(it=>`
+                <tr>
+                  <td>${it.codigo}</td>
+                  <td>${it.desc}</td>
+                  <td>${it.qtd}</td>
+                  <td>${it.tecnicoCodigo} — ${it.tecnicoNome}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('aprov-groups').innerHTML = list.map(g=>`
+    <div style="margin-bottom:22px;">
+      <h3 style="font-family:var(--cond); font-size:18px; margin:0 0 8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span>${g.codigo} — ${g.nome}</span>
+        <span class="dia-badge">${g.dia || 'Sem dia definido'}</span>
+        ${g.matricula ? `<span class="matricula-badge">🚐 ${g.matricula}</span>` : ''}
+      </h3>
+      <div class="table-wrap">
+        <div style="overflow-x:auto;">
+          <table class="cad-table">
+            <thead><tr>
+              <th>Código</th><th>Descrição</th><th>Qtd.</th><th>Localização</th>
+            </tr></thead>
+            <tbody>
+              ${g.items.map(it=>`
+                <tr>
+                  <td>${it.codigo}</td>
+                  <td>${it.desc}</td>
+                  <td>${it.qtd}</td>
+                  <td>${it.localizacao ? it.localizacao : '<em>Não encontrado no mapa</em>'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('import-aprov-btn').addEventListener('click', ()=>{
+  document.getElementById('import-aprov-input').click();
+});
+
+document.getElementById('import-aprov-input').addEventListener('change', async (e)=>{
+  const file = e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  document.getElementById('aprov-status').textContent = 'Lendo arquivo...';
+  try{
+    const buffer = await file.arrayBuffer();
+    const wb = XLSX.read(buffer, { type: 'array' });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+    const parsed = parseAprovSheet(rows);
+    if(parsed.length === 0){
+      document.getElementById('aprov-status').textContent = 'Nenhuma linha com pedido > 0 encontrada no arquivo.';
+      return;
+    }
+    aprovGroups = buildAprovGroups(parsed);
+    lastParsedAprov = parsed;
+    populateAprovFilter();
+    renderAprovGroups();
+    document.getElementById('aprov-results').style.display = 'block';
+    const totalItens = parsed.length;
+    document.getElementById('aprov-status').textContent =
+      `${file.name} — ${aprovGroups.size} técnico(s), ${totalItens} peça(s) a reabastecer.`;
+  }catch(err){
+    console.error('Erro ao importar Export de reabastecimento:', err);
+    document.getElementById('aprov-status').textContent = 'Erro ao ler o arquivo. Confira o formato.';
+  }
+});
+
+document.getElementById('aprov-filter-tecnico').addEventListener('change', renderAprovGroups);
+
+function buildPrintAprov(){
+  const filtro = document.getElementById('aprov-filter-tecnico').value;
+  const list = [...aprovGroups.values()]
+    .filter(g => !filtro || g.codigo === filtro)
+    .sort((a,b)=>a.codigo.localeCompare(b.codigo));
+
+  if(list.length === 0){ toast('Nada para imprimir. Importe o arquivo primeiro.'); return; }
+
+  const dataHora = new Date().toLocaleString('pt-PT');
+
+  const html = list.map(g => `
+    <div class="ap-tecnico">
+      <div class="ap-head">
+        <div class="ap-head-left">
+          <img src="${LOGO_DATA_URI}" alt="StockMap">
+          <div>
+            <h1>Reabastecimento — ${g.codigo} · ${g.nome}</h1>
+            <p>StockMap · Demo · Dia de rota: ${g.dia || '-'}</p>
+          </div>
+        </div>
+        <div class="ap-head-right">
+          ${g.matricula ? `<div class="ap-matricula-print">🚐 ${g.matricula}</div>` : ''}
+          <p>Gerado em ${dataHora}</p>
+        </div>
+      </div>
+      <p class="ap-meta">${g.items.length} peça(s) a reabastecer.</p>
+      <table>
+        <thead>
+          <tr>
+            <th class="ap-check">OK</th>
+            <th>Código</th>
+            <th>Descrição</th>
+            <th>Localização</th>
+            <th>Qtd.</th>
+            <th class="ap-check">Conf. Técnico</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${g.items.map(it => `
+            <tr>
+              <td class="ap-check"><span class="ap-box"></span></td>
+              <td>${it.codigo}</td>
+              <td>${it.desc}</td>
+              <td class="${it.localizacao ? '' : 'ap-not-found'}">${it.localizacao ? it.localizacao : 'Não encontrado no mapa'}</td>
+              <td>${it.qtd}</td>
+              <td class="ap-check"><span class="ap-box"></span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `).join('');
+
+  document.getElementById('print-aprov').innerHTML = html;
+  window.print();
+}
+
+document.getElementById('print-aprov-btn').addEventListener('click', buildPrintAprov);
+
+/* ---------------- configurações de técnicos ---------------- */
+let editingTecnicoCodigo = null;
+
+function runTecnicoSearch(){
+  const q = norm(document.getElementById('tecnico-search-input').value);
+  const results = document.getElementById('tecnico-search-results');
+  if(!q){
+    results.innerHTML = '<p class="search-hint">Digite o número do técnico (ex: T03) ou parte do nome.</p>';
+    return;
+  }
+  const matches = TECNICOS.filter(t => norm(t.codigo).includes(q) || norm(t.nome).includes(q))
+    .sort((a,b)=>a.codigo.localeCompare(b.codigo));
+  if(matches.length === 0){
+    results.innerHTML = `<p class="search-hint">Nenhum técnico encontrado para "${document.getElementById('tecnico-search-input').value}".</p>`;
+    return;
+  }
+  results.innerHTML = matches.map(t=>`
+    <div class="table-wrap" style="margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="font-family:var(--cond); font-size:18px; font-weight:700;">${t.codigo} — ${t.nome || '(sem nome)'}</div>
+          <div class="search-hint" style="margin-top:4px;">Dia: ${t.dia || '-'} · Matrícula: ${t.matricula || '-'}</div>
+        </div>
+        <div style="white-space:nowrap;">
+          <button class="btn btn-ghost btn-sm" data-action="edit" data-codigo="${t.codigo}">✎ Editar</button>
+          <button class="btn btn-ghost btn-sm" data-action="delete" data-codigo="${t.codigo}" style="color:var(--red-deep);">✕ Excluir</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('tecnico-search-btn').addEventListener('click', runTecnicoSearch);
+document.getElementById('tecnico-search-input').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') runTecnicoSearch();
+});
+
+function openTecnicoModal(codigo){
+  editingTecnicoCodigo = codigo ?? null;
+  const overlay = document.getElementById('tecnico-modal-overlay');
+  document.getElementById('tecnico-form').reset();
+  document.querySelectorAll('#tecnico-form .field-error').forEach(e=>e.classList.remove('show'));
+  const codigoInput = document.getElementById('tf-codigo');
+
+  if(editingTecnicoCodigo !== null){
+    const t = TECNICOS.find(x=>x.codigo===editingTecnicoCodigo);
+    document.getElementById('tecnico-modal-title').textContent = 'Editar técnico';
+    codigoInput.value = t.codigo;
+    codigoInput.disabled = true;
+    document.getElementById('tf-nome').value = t.nome || '';
+    document.getElementById('tf-dia').value = t.dia || '';
+    document.getElementById('tf-matricula').value = t.matricula || '';
+  } else {
+    document.getElementById('tecnico-modal-title').textContent = 'Novo técnico';
+    codigoInput.disabled = false;
+  }
+  overlay.classList.add('show');
+  codigoInput.focus();
+}
+function closeTecnicoModal(){
+  document.getElementById('tecnico-modal-overlay').classList.remove('show');
+  editingTecnicoCodigo = null;
+}
+
+document.getElementById('tecnico-new-btn').addEventListener('click', async ()=>{
+  if(!(await checkPin())) return;
+  openTecnicoModal(null);
+});
+document.getElementById('tecnico-modal-cancel-btn').addEventListener('click', closeTecnicoModal);
+document.getElementById('tecnico-modal-overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'tecnico-modal-overlay') closeTecnicoModal();
+});
+
+document.getElementById('tecnico-search-results').addEventListener('click', async (e)=>{
+  const btn = e.target.closest('button[data-action]');
+  if(!btn) return;
+  const codigo = btn.dataset.codigo;
+  if(btn.dataset.action === 'edit'){
+    if(!(await checkPin())) return;
+    openTecnicoModal(codigo);
+  }
+  if(btn.dataset.action === 'delete'){
+    if(!(await checkPin())) return;
+    deleteTecnico(codigo);
+  }
+});
+
+async function deleteTecnico(codigo){
+  const t = TECNICOS.find(x=>x.codigo===codigo);
+  if(!t) return;
+  if(!confirm(`Excluir o técnico "${codigo} — ${t.nome}"?`)) return;
+  try{
+    await deleteDoc(doc(db, 'tecnicos', codigo));
+    toast('Técnico excluído.');
+    runTecnicoSearch();
+  }catch(err){
+    console.error('Erro ao excluir técnico:', err);
+    toast('Erro ao excluir. Tente novamente.');
+  }
+}
+
+document.getElementById('tecnico-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const codigoInput = document.getElementById('tf-codigo');
+  const codigo = norm(codigoInput.value.trim());
+  const nome = document.getElementById('tf-nome').value.trim();
+  const dia = document.getElementById('tf-dia').value;
+  const matricula = document.getElementById('tf-matricula').value.trim().toUpperCase();
+
+  let ok = true;
+  if(!codigo){ document.getElementById('tecnico-err-codigo').classList.add('show'); ok=false; }
+  else document.getElementById('tecnico-err-codigo').classList.remove('show');
+  if(!nome){ document.getElementById('tecnico-err-nome').classList.add('show'); ok=false; }
+  else document.getElementById('tecnico-err-nome').classList.remove('show');
+  if(!ok) return;
+
+  if(editingTecnicoCodigo === null && TECNICOS.some(t=>t.codigo===codigo)){
+    toast('Já existe um técnico com esse código.');
+    return;
+  }
+
+  const saveBtn = document.getElementById('tecnico-modal-save-btn');
+  saveBtn.disabled = true;
+  try{
+    await setDoc(doc(db, 'tecnicos', codigo), { codigo, nome, dia, matricula });
+    toast(editingTecnicoCodigo !== null ? 'Técnico atualizado.' : 'Técnico cadastrado.');
+    closeTecnicoModal();
+  }catch(err){
+    console.error('Erro ao salvar técnico:', err);
+    toast('Erro ao salvar. Tente novamente.');
+  }finally{
+    saveBtn.disabled = false;
+  }
+});
+
+/* ---------------- relatório de impressão ---------------- */
+function stockRowClass(estoque){
+  const e = norm(estoque);
+  if(e === 'STOCK NEGATIVO') return 'rp-stock-negativo';
+  if(e === 'STOCK MINIMO') return 'rp-stock-minimo';
+  return '';
+}
+
+function buildStatsPrintReport(items, label){
+  const sorted = items.slice().sort((a,b)=>{
+    const ra = norm(a.rack), rb = norm(b.rack);
+    if(ra !== rb) return ra.localeCompare(rb, 'pt');
+    const na = Number(a.nivel) || 0, nb = Number(b.nivel) || 0;
+    if(na !== nb) return na - nb;
+    return norm(a.codigo).localeCompare(norm(b.codigo), 'pt');
+  });
+  const dataHora = new Date().toLocaleString('pt-PT');
+  const rows = sorted.length ? sorted.map(it => {
+    const b = estoqueBadge(it.estoque);
+    return `<tr>
+      <td>${it.codigo}</td>
+      <td>${it.desc}</td>
+      <td class="${stockRowClass(it.estoque)}">${b.label}</td>
+      <td>${locationLabel(it)}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="4">Nenhuma peça nesta categoria.</td></tr>';
+
+  document.getElementById('print-report').innerHTML = `
+    <div class="rp-head">
+      <div class="rp-head-left">
+        <img src="${LOGO_DATA_URI}" alt="StockMap">
+        <div>
+          <h1>${label}</h1>
+          <p>StockMap · Demo · StockMap</p>
+        </div>
+      </div>
+      <div class="rp-head-right">
+        <p>Gerado em ${dataHora}</p>
+      </div>
+    </div>
+    <p class="rp-meta">${sorted.length} peça(s) nesta lista.</p>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Descrição</th><th>Stock</th><th>Localização</th></tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  window.print();
+}
+
+let statsModalItems = [];
+let statsModalLabel = '';
+
+document.getElementById('stats-bar').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.stat-chip');
+  if(!chip) return;
+  const filtro = chip.dataset.filter;
+  let items, label;
+  if(filtro === 'TOTAL'){
+    items = inventory;
+    label = 'Total Cadastrado';
+  } else if(filtro === 'SEM_LOCAL'){
+    items = inventory.filter(it=>{ const rn = norm(it.rack); return !rn || rn === NO_LOCATION; });
+    label = 'Sem Localização';
+  } else {
+    items = inventory.filter(it=>norm(it.estoque)===filtro);
+    label = chip.querySelector('.stat-label').textContent;
+  }
+
+  statsModalItems = items;
+  statsModalLabel = label;
+
+  document.getElementById('stats-modal-title').textContent = label;
+  document.getElementById('stats-modal-subtitle').textContent = `${items.length} peça(s) encontrada(s).`;
+  document.getElementById('stats-modal-tbody').innerHTML = items.length ? items.map(it=>{
+    const b = estoqueBadge(it.estoque);
+    return `<tr>
+      <td>${it.codigo}</td>
+      <td>${it.desc}</td>
+      <td><span class="badge ${b.cls}">${b.label}</span></td>
+      <td>${locationLabel(it)}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="4">Nenhuma peça nesta categoria.</td></tr>';
+
+  document.getElementById('stats-modal-overlay').classList.add('show');
+});
+
+document.getElementById('stats-modal-close-btn').addEventListener('click', ()=>{
+  document.getElementById('stats-modal-overlay').classList.remove('show');
+});
+document.getElementById('stats-modal-overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'stats-modal-overlay') document.getElementById('stats-modal-overlay').classList.remove('show');
+});
+document.getElementById('stats-modal-print-btn').addEventListener('click', ()=>{
+  try{
+    buildStatsPrintReport(statsModalItems, statsModalLabel);
+  }catch(err){
+    console.error('Erro ao gerar impressão da lista:', err);
+    toast('Erro ao imprimir: ' + err.message, 6000);
+  }
+});
+
+function buildPrintReport(){
+  const filtered = getCadFiltered().slice().sort((a,b)=>{
+    const ra = norm(a.rack), rb = norm(b.rack);
+    if(ra !== rb) return ra.localeCompare(rb, 'pt');
+    const na = Number(a.nivel) || 0, nb = Number(b.nivel) || 0;
+    if(na !== nb) return na - nb;
+    return norm(a.codigo).localeCompare(norm(b.codigo), 'pt');
+  });
+
+  const dataHora = new Date().toLocaleString('pt-PT');
+
+  const rows = filtered.length ? filtered.map(it => {
+    const b = estoqueBadge(it.estoque);
+    return `<tr>
+      <td>${it.codigo}</td>
+      <td>${it.desc}</td>
+      <td class="${stockRowClass(it.estoque)}">${b.label}</td>
+      <td>${locationLabel(it)}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="4">Nenhuma peça encontrada com os filtros atuais.</td></tr>';
+
+  document.getElementById('print-report').innerHTML = `
+    <div class="rp-head">
+      <div class="rp-head-left">
+        <img src="${LOGO_DATA_URI}" alt="StockMap">
+        <div>
+          <h1>StockMap — Relatório</h1>
+          <p>StockMap · Demo</p>
+        </div>
+      </div>
+      <div class="rp-head-right">
+        <p>Gerado em ${dataHora}</p>
+      </div>
+    </div>
+    <p class="rp-meta">${filtered.length} peça(s) listada(s) de ${inventory.length} cadastradas.</p>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Descrição</th><th>Stock</th><th>Localização</th></tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+
+  window.print();
+}
+
+document.getElementById('print-report-btn').addEventListener('click', buildPrintReport);
+/* ---------------- init ---------------- */
+buildSpecialSkeleton();
+buildRackShelvesView();
+populateRackFilterOptions();
+renderInfo([], '');
+renderCadTable();
+renderStatsBar();
+</script>
+</body>
+</html>
