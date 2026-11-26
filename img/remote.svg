@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3e8"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#6b7480"/><stop offset=".35" stop-color="#c9d0d8"/><stop offset=".6" stop-color="#9aa3ad"/><stop offset="1" stop-color="#58606a"/></linearGradient>
+<linearGradient id="copper" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3b07a"/><stop offset=".5" stop-color="#c46a32"/><stop offset="1" stop-color="#7f3a14"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1"><stop offset="0" stop-color="#1f2328"/><stop offset=".45" stop-color="#3b424a"/><stop offset="1" stop-color="#15181c"/></linearGradient>
+<linearGradient id="white" x1="0" x2="1"><stop offset="0" stop-color="#d9dde2"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c8ce"/></linearGradient>
+</defs><rect width="800" height="600" fill="url(#bg)"/><ellipse cx="400" cy="530" rx="120" ry="22" fill="url(#sh)"/>
+<rect x="315" y="70" width="170" height="450" rx="60" fill="url(#white)" stroke="#b4bac1" stroke-width="3"/>
+<rect x="340" y="110" width="120" height="90" rx="8" fill="#9fb7a6"/><text x="400" y="170" font-family="Courier New" font-weight="700" font-size="46" text-anchor="middle" fill="#213226">24°</text>
+<circle cx="400" cy="250" r="26" fill="#e8261b"/><text x="400" y="258" font-family="Arial" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">⏻</text>
+<g fill="#cfd4da" stroke="#a7aeb6"><rect x="345" y="300" width="45" height="34" rx="10"/><rect x="410" y="300" width="45" height="34" rx="10"/><rect x="345" y="350" width="45" height="34" rx="10"/><rect x="410" y="350" width="45" height="34" rx="10"/><rect x="345" y="400" width="45" height="34" rx="10"/><rect x="410" y="400" width="45" height="34" rx="10"/></g>
+<g font-family="Arial" font-size="16" text-anchor="middle" fill="#555"><text x="367" y="322">▲</text><text x="432" y="322">▼</text><text x="367" y="372">MODE</text><text x="432" y="372">FAN</text><text x="367" y="422">SWING</text><text x="432" y="422">TIMER</text></g></svg>

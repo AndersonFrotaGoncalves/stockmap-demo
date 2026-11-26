@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3e8"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#6b7480"/><stop offset=".35" stop-color="#c9d0d8"/><stop offset=".6" stop-color="#9aa3ad"/><stop offset="1" stop-color="#58606a"/></linearGradient>
+<linearGradient id="copper" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3b07a"/><stop offset=".5" stop-color="#c46a32"/><stop offset="1" stop-color="#7f3a14"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1"><stop offset="0" stop-color="#1f2328"/><stop offset=".45" stop-color="#3b424a"/><stop offset="1" stop-color="#15181c"/></linearGradient>
+<linearGradient id="white" x1="0" x2="1"><stop offset="0" stop-color="#d9dde2"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#c3c8ce"/></linearGradient>
+</defs><rect width="800" height="600" fill="url(#bg)"/><ellipse cx="400" cy="520" rx="220" ry="30" fill="url(#sh)"/>
+<g transform="translate(400 300)"><g fill="#3a4048" stroke="#23272c" stroke-width="3">
+<path d="M0 0 C 60 -40 170 -60 210 -10 C 170 30 70 40 0 0Z" transform="rotate(0)"/><path d="M0 0 C 60 -40 170 -60 210 -10 C 170 30 70 40 0 0Z" transform="rotate(120)"/><path d="M0 0 C 60 -40 170 -60 210 -10 C 170 30 70 40 0 0Z" transform="rotate(240)"/></g>
+<g fill="none" stroke="#6b7480" stroke-width="3" opacity=".5"><path d="M20 -6 C 80 -30 160 -40 196 -12" transform="rotate(0)"/><path d="M20 -6 C 80 -30 160 -40 196 -12" transform="rotate(120)"/><path d="M20 -6 C 80 -30 160 -40 196 -12" transform="rotate(240)"/></g>
+<circle r="48" fill="url(#metal)" stroke="#3b4148" stroke-width="3"/><circle r="14" fill="#2a2f35"/></g>
+<text x="400" y="575" font-family="Arial" font-size="20" text-anchor="middle" fill="#555">Ø 400 mm</text></svg>
